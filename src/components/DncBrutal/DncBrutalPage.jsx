@@ -26,15 +26,7 @@ import { scrollToSection, normalizePath } from '../../utils/sectionRouter.js';
 export const DncBrutalPage = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [selectedCheckoutTicket, setSelectedCheckoutTicket] = useState(null);
-  const [activeModal, setActiveModal] = useState(() => {
-    if (typeof window !== 'undefined') {
-      const search = window.location.search.toLowerCase();
-      const hash = window.location.hash.toLowerCase();
-      if (search.includes('modal=checkout') || search.includes('modal=tickets')) return 'checkout';
-      if (search.includes('modal=register') || hash.includes('register')) return 'checkout';
-    }
-    return null;
-  }); // 'register' | 'checkout' | null
+  const [activeModal, setActiveModal] = useState(null); // Single-ticket fallback modal ('checkout' | null)
 
   useEffect(() => {
     document.title = ".NET Conf 2026 Amravati";
@@ -90,7 +82,7 @@ export const DncBrutalPage = () => {
         const modalScroll = document.getElementById('badge-modal-scroll');
         if (modalScroll) modalScroll.scrollTop = 0;
       }, 10);
-    } else {
+    } else if (document.body.dataset.modalScrollY !== undefined) {
       const savedY = parseInt(document.body.dataset.modalScrollY || '0', 10);
       document.body.style.position = '';
       document.body.style.top = '';
@@ -101,14 +93,16 @@ export const DncBrutalPage = () => {
       window.scrollTo(0, savedY);
     }
     return () => {
-      const savedY = parseInt(document.body.dataset.modalScrollY || '0', 10);
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.width = '';
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
-      delete document.body.dataset.modalScrollY;
-      window.scrollTo(0, savedY);
+      if (document.body.dataset.modalScrollY !== undefined) {
+        const savedY = parseInt(document.body.dataset.modalScrollY || '0', 10);
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+        delete document.body.dataset.modalScrollY;
+        window.scrollTo(0, savedY);
+      }
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [activeModal]);
@@ -126,12 +120,12 @@ export const DncBrutalPage = () => {
       <DncWarliSprites />
 
       {/* Floating Navigation */}
-      <DncNavbar onOpenRegister={() => setActiveModal('checkout')} />
+      <DncNavbar onOpenRegister={() => scrollToSection('/tickets', true)} />
 
       {/* Main Page Flow — Exact Structure and Aesthetics of DevFest Nashik 2026 */}
       <main id="main">
         {/* 1. Hero Section with Illustrated Sky, Countdown, and Road to Conf */}
-        <DncHero onOpenRegister={() => setActiveModal('checkout')} />
+        <DncHero onOpenRegister={() => scrollToSection('/tickets', true)} />
 
         {/* 2. Horizontal Infinite Marquee Ticker */}
         <DncTicker />
@@ -150,12 +144,8 @@ export const DncBrutalPage = () => {
 
         {/* 7. Tickets & The Full Thali (Included in Every Pass) */}
         <DncTickets
-          onOpenBadge={() => {
-            scrollToSection('/badge', true);
-          }}
-          onOpenRegister={() => setActiveModal('checkout')}
-          onOpenCheckout={(ticketId) => {
-            setSelectedCheckoutTicket(ticketId);
+          onOpenCheckout={(ticket) => {
+            setSelectedCheckoutTicket(ticket);
             setActiveModal('checkout');
           }}
         />
@@ -186,7 +176,7 @@ export const DncBrutalPage = () => {
 
         {/* 15. Final Grand Ticket Call to Action with Dancing Figures */}
         <DncRegisterCTA
-          onOpenRegister={() => setActiveModal('checkout')}
+          onOpenRegister={() => scrollToSection('/tickets', true)}
         />
       </main>
 
@@ -204,14 +194,19 @@ export const DncBrutalPage = () => {
         </button>
       )}
 
-      {/* KonfHub Seamless In-Site Ticket Checkout Modal */}
+      {/* KonfHub Single-Ticket Fallback Checkout Modal */}
       <KonfhubCheckoutModal
         isOpen={activeModal === 'checkout'}
         onClose={() => {
           setActiveModal(null);
           setSelectedCheckoutTicket(null);
         }}
-        selectedTicketId={selectedCheckoutTicket}
+        selectedTicketId={selectedCheckoutTicket?.id ?? selectedCheckoutTicket}
+        selectedTicket={
+          selectedCheckoutTicket && typeof selectedCheckoutTicket === 'object'
+            ? selectedCheckoutTicket
+            : null
+        }
       />
     </div>
   );

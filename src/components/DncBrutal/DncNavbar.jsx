@@ -54,10 +54,13 @@ export const DncNavbar = ({ onOpenRegister }) => {
     // 2. If on a standalone sub-page, navigate back to main page at href
     const path = window.location.pathname.toLowerCase();
     const isStandaloneSubpage = path.includes('code-of-conduct') ||
-                                path.includes('privacy') ||
-                                path.includes('sponsorship') ||
-                                path.includes('schedule-page') ||
-                                path.includes('badge-studio');
+      path.includes('privacy') ||
+      path.includes('sponsorship') ||
+      path.includes('schedule-page') ||
+      path.includes('badge-studio') ||
+      path.includes('champions') ||
+      path.includes('referral') ||
+      path.includes('leaderboard');
 
     if (isStandaloneSubpage) {
       window.location.href = href;
@@ -161,15 +164,7 @@ export const DncNavbar = ({ onOpenRegister }) => {
           <button
             type="button"
             className="btn btn--primary btn--lg w-full cursor-pointer"
-            onClick={() => {
-              setIsSheetOpen(false);
-              if (onOpenRegister) {
-                onOpenRegister();
-              } else {
-                const el = document.getElementById('tickets');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }
-            }}
+            onClick={(e) => handleLinkClick(e, '/tickets')}
           >
             <span>Get Tickets</span>
             <svg className="btn__arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">

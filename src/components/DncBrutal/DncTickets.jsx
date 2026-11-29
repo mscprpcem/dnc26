@@ -1,17 +1,32 @@
 import React, { useState, useEffect } from 'react';
 import { WhatsAppIcon } from '../ui/SocialIcons.jsx';
-import { 
-  DEFAULT_KONFHUB_TIERS, 
-  fetchKonfhubTickets, 
-  KONFHUB_EVENT_URL 
+import {
+  DEFAULT_KONFHUB_TIERS,
+  extractTicketPerks,
+  fetchKonfhubTickets,
+  KONFHUB_EVENT_URL,
 } from '../../utils/konfhubApi.js';
-import { Check, Sparkles, Ticket } from 'lucide-react';
+import { Calendar, Check, Sparkles, Ticket } from 'lucide-react';
 import { KonfhubWidgetButton } from './KonfhubWidgetButton.jsx';
 
-export const DncTickets = ({ onOpenBadge, onOpenRegister, onOpenCheckout }) => {
-  const [tiers, setTiers] = useState(DEFAULT_KONFHUB_TIERS);
+export const DncTickets = ({
+  onOpenCheckout,
+  isStandalonePage = false,
+  hideSoldOut = false,
+  sectionId = 'tickets',
+  bandClass = '',
+  eyebrowText = 'Official Delegate Passes · Jan 2–3, 2027',
+  headingNode = null,
+  ledeText = "Select your pass below to attend Central India's largest Microsoft developer summit at PRPCEM Amravati.",
+}) => {
+  const [tiers, setTiers] = useState(() =>
+    DEFAULT_KONFHUB_TIERS.map((tier) => ({
+      ...tier,
+      parsedPerks: extractTicketPerks(tier.description, tier.perks),
+    }))
+  );
 
-  // Fetch live ticket details from KonfHub REST API on mount
+  // Fetch live ticket details from KonfHub API on mount
   useEffect(() => {
     let isMounted = true;
     fetchKonfhubTickets().then((result) => {
@@ -26,48 +41,101 @@ export const DncTickets = ({ onOpenBadge, onOpenRegister, onOpenCheckout }) => {
 
   const handleBookTicket = (tier) => {
     if (onOpenCheckout) {
-      onOpenCheckout(tier?.id);
-    } else if (onOpenRegister) {
-      onOpenRegister();
+      onOpenCheckout(tier);
     } else {
       window.open(KONFHUB_EVENT_URL, '_blank', 'noopener,noreferrer');
     }
   };
 
-  return (
-    <section className="section" id="tickets" style={{ scrollMarginTop: '80px' }}>
-      <div className="wrap">
-        <div className="sechead sechead--center">
-          <p className="eyebrow" style={{ justifyContent: 'center' }}>
-            Official Delegate Passes · Jan 2–3, 2027
-          </p>
-          <h2 className="h-sec">
-            Delegate Passes &amp;<br />
-            Registration.
-          </h2>
-          <p className="lede" style={{ marginInline: 'auto' }}>
-            Select your pass below to attend Central India&apos;s largest Microsoft developer summit at PRPCEM Amravati.
-          </p>
-        </div>
+  const visibleTiers = hideSoldOut
+    ? tiers.filter(
+        (f) =>
+          !(
+            f.isSoldOut ||
+            f.status === 'Sold Out' ||
+            f.urgencyText?.toLowerCase() === 'sold out'
+          )
+      )
+    : tiers;
 
-        {/* 3 Passes Grid: Early Bird, Regular, VIP */}
-        <div className="fares dnc-passes-grid" id="fares">
-          {tiers.map((f) => {
-            const isFeatured = f.isPopular;
-            const isSoldOut = Boolean(f.isSoldOut || f.status === 'Sold Out' || f.urgencyText?.toLowerCase() === 'sold out');
+  return (
+    <section
+      className={isStandalonePage ? 'py-2' : `section ${bandClass}`.trim()}
+      id={sectionId}
+      style={{ scrollMarginTop: '80px' }}
+    >
+      <div className={isStandalonePage ? 'w-full' : 'wrap'}>
+        {!isStandalonePage && (
+          <div className="sechead sechead--center">
+            <p className="eyebrow" style={{ justifyContent: 'center' }}>
+              {eyebrowText}
+            </p>
+            <h2 className="h-sec">
+              {headingNode || (
+                <>
+                  Delegate Passes &amp;
+                  <br />
+                  Registration.
+                </>
+              )}
+            </h2>
+            <p className="lede" style={{ marginInline: 'auto' }}>
+              {ledeText}
+            </p>
+          </div>
+        )}
+
+        {/* Passes Grid */}
+        <div
+          className={`fares dnc-passes-grid ${visibleTiers.length === 2 ? 'fares--two' : ''}`}
+          id="fares"
+        >
+          {visibleTiers.map((f) => {
+            const isFeatured = Boolean(f.isPopular);
+            const isVip = f.slug === 'premium' || f.tier === 'VIP';
+            const isSoldOut = Boolean(
+              f.isSoldOut ||
+                f.status === 'Sold Out' ||
+                f.urgencyText?.toLowerCase() === 'sold out'
+            );
+
+            const perksList =
+              f.parsedPerks && f.parsedPerks.length
+                ? f.parsedPerks
+                : (f.perks || []).map((text) => ({ text, linkUrl: null, linkText: null }));
+
+            const badgeStyle = !isSoldOut
+              ? {
+                  color: f.badgeColor || (isVip ? '#92400E' : f.color || '#512BD4'),
+                  borderColor: f.badgeBorder || f.color || '#512BD4',
+                  background: f.badgeBg || (isVip ? '#FEF3C7' : '#EEEAFB'),
+                }
+              : undefined;
 
             return (
               <div
                 key={f.id || f.name}
-                className={`fcard ${isFeatured ? 'is-featured relative border-[3px] border-[#512BD4] shadow-[8px_8px_0px_#512BD4]' : ''} ${isSoldOut ? 'border-2 border-stone-300 bg-stone-50/50' : ''}`}
+                className={`fcard ${
+                  isFeatured
+                    ? 'is-featured relative border-[3px] border-[#512BD4] shadow-[8px_8px_0px_#512BD4]'
+                    : ''
+                } ${isVip ? 'fcard--vip border-[2.5px] border-[#D97706] shadow-[6px_6px_0px_#F7B548]' : ''} ${
+                  isSoldOut ? 'border-2 border-stone-300 bg-stone-50/60 opacity-90' : ''
+                }`}
                 style={{
                   '--tc': f.color,
-                  background: isSoldOut ? '#FCFAFA' : (isFeatured ? '#FAF8FF' : '#FFFFFF'),
+                  background: isSoldOut
+                    ? '#FCFAFA'
+                    : isFeatured
+                      ? '#FAF8FF'
+                      : isVip
+                        ? '#FFFDF5'
+                        : '#FFFFFF',
                   zIndex: isFeatured ? 2 : 1,
                 }}
               >
                 {/* Popular Badge Flag */}
-                {isFeatured && (
+                {isFeatured && !isSoldOut && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#512BD4] text-white px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider shadow-[2px_2px_0px_#120838] flex items-center gap-1.5 whitespace-nowrap">
                     <Sparkles className="w-3.5 h-3.5 text-[#FFD13B]" />
                     <span>Most Popular</span>
@@ -75,26 +143,31 @@ export const DncTickets = ({ onOpenBadge, onOpenRegister, onOpenCheckout }) => {
                 )}
 
                 {/* Card Header */}
-                <div className="flex items-center justify-between mb-2 pt-1">
+                <div className="flex items-center justify-between gap-2 mb-2 pt-1">
                   <span
                     className={`fcard__badge text-[11px] font-mono font-bold px-2.5 py-1 rounded-md border ${
                       isSoldOut ? 'bg-rose-50 text-rose-700 border-rose-300' : ''
                     }`}
-                    style={!isSoldOut ? { color: f.color, borderColor: f.color, background: 'rgba(255,255,255,0.85)' } : {}}
+                    style={badgeStyle}
                   >
                     {isSoldOut ? `${f.tier} · Sold Out` : f.badge}
                   </span>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6B6380]">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#5C5577]">
                     {f.tier}
                   </span>
                 </div>
 
-                {/* Price Display */}
+                {/* Price & Availability Display */}
                 <div className="my-2 pb-3 border-b-2 border-stone-200/80">
-                  <div className="flex items-baseline justify-between">
-                    <div className="flex items-baseline gap-1">
-                      <span className={`text-3xl sm:text-4xl font-mono font-black ${isSoldOut ? 'text-stone-400 line-through' : 'text-[#120838]'}`}>
-                        {f.currencySymbol}{f.price}
+                  <div className="flex items-baseline justify-between gap-2">
+                    <div className="flex items-baseline gap-1.5">
+                      <span
+                        className={`text-3xl sm:text-4xl font-mono font-black ${
+                          isSoldOut ? 'text-stone-400 line-through' : 'text-[#120838]'
+                        }`}
+                      >
+                        {f.currencySymbol}
+                        {f.price}
                       </span>
                       <span className="text-xs font-mono text-stone-500 uppercase">
                         / Full 2-Day Pass
@@ -106,17 +179,19 @@ export const DncTickets = ({ onOpenBadge, onOpenRegister, onOpenCheckout }) => {
                       </span>
                     )}
                   </div>
+
                   <h3 className="fcard__title mt-1.5">
                     <span className="text-lg sm:text-xl font-bold">{f.name}</span>
                   </h3>
 
                   {!isSoldOut && (
-                    <div className="mt-1.5 flex flex-col gap-1">
-                      <span className="text-[10.5px] font-mono text-stone-600 bg-stone-100 px-2 py-0.5 rounded border border-stone-200/80 w-fit">
-                        {f.availableTill || 'Available Till: 30th Dec 2026, 06:00 PM'}
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 text-[10.5px] font-mono text-stone-600 bg-stone-100 px-2 py-0.5 rounded border border-stone-200/80">
+                        <Calendar className="w-3 h-3 text-[#512BD4]" />
+                        <span>{f.availableTill || 'Available Till: 30th Dec 2026, 06:00 PM'}</span>
                       </span>
                       {f.urgencyText && (
-                        <span className="text-xs font-mono font-bold text-rose-600">
+                        <span className="text-[11px] font-mono font-bold text-rose-600">
                           {f.urgencyText}
                         </span>
                       )}
@@ -124,23 +199,44 @@ export const DncTickets = ({ onOpenBadge, onOpenRegister, onOpenCheckout }) => {
                   )}
                 </div>
 
-                {/* What's Included Ticket Description (from KonfHub) */}
-                <div className="ticket-desc my-3.5 flex-1 text-xs text-stone-700">
-                  {f.description ? (
-                    <div dangerouslySetInnerHTML={{ __html: f.description }} />
-                  ) : (
-                    <div className="space-y-2">
-                      {(f.perks || []).map((perk, idx) => (
-                        <div key={idx} className="flex items-start gap-2 text-stone-700">
-                          <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                          <span className="leading-snug">{perk}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                {/* Pass Perks */}
+                <div className="my-3.5 flex-1">
+                  <ul className="space-y-2 text-xs text-stone-700">
+                    {perksList.map((perk, idx) => {
+                      const hasLink = Boolean(perk.linkUrl && perk.linkText && perk.text.includes(perk.linkText));
+                      if (hasLink) {
+                        const [before, ...afterParts] = perk.text.split(perk.linkText);
+                        const after = afterParts.join(perk.linkText);
+                        return (
+                          <li key={idx} className="flex items-start gap-2 leading-snug">
+                            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5 stroke-[2.5]" />
+                            <span>
+                              {before}
+                              <a
+                                href={perk.linkUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[#512BD4] font-bold underline hover:text-[#4122AA]"
+                              >
+                                {perk.linkText}
+                              </a>
+                              {after}
+                            </span>
+                          </li>
+                        );
+                      }
+
+                      return (
+                        <li key={idx} className="flex items-start gap-2 leading-snug">
+                          <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5 stroke-[2.5]" />
+                          <span>{perk.text}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
 
-                {/* CTAs */}
+                {/* Action */}
                 <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column' }}>
                   {isSoldOut ? (
                     <button

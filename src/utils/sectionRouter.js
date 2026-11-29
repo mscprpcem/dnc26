@@ -20,6 +20,11 @@ const PATH_TO_ID = {
   '/sponsorship': 'sponsorship-page',
   '/sponshirp': 'sponsorship-page',
   '/sponsorships': 'sponsorship-page',
+  '/champions': 'champions-page',
+  '/referral': 'champions-page',
+  '/referrals': 'champions-page',
+  '/referral-contest': 'champions-page',
+  '/leaderboard': 'champions-page',
   '/collaborators': 'sponsors',
   '/themes': 'themes',
   '/tracks': 'themes',
@@ -91,6 +96,8 @@ const ID_TO_PATH = {
   'sponsorship-page': '/sponsorship',
   'sponsorship': '/sponsorship',
   'sponshirp': '/sponsorship',
+  'champions-page': '/champions',
+  'champions': '/champions',
 };
 
 export const normalizePath = (p) => {
@@ -133,6 +140,23 @@ export const scrollToSection = (target, updateHistory = true) => {
   if (targetId === 'sponsorship-page' || targetId === 'sponsorship' || path === '/sponsorship' || path === '/sponshirp' || path === '/sponsorships') {
     if (window.location.pathname !== '/sponsorship') {
       window.history.pushState({ path: '/sponsorship', sectionId: 'sponsorship-page' }, '', '/sponsorship');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  if (
+    targetId === 'champions-page' ||
+    targetId === 'champions' ||
+    path === '/champions' ||
+    path === '/referral' ||
+    path === '/referrals' ||
+    path === '/referral-contest' ||
+    path === '/leaderboard'
+  ) {
+    if (window.location.pathname !== '/champions') {
+      window.history.pushState({ path: '/champions', sectionId: 'champions-page' }, '', '/champions');
       window.dispatchEvent(new PopStateEvent('popstate'));
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });

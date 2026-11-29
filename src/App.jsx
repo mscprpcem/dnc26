@@ -5,65 +5,59 @@ import { PrivacyPolicyPage } from './components/PrivacyPolicy/PrivacyPolicyPage.
 import { SchedulePage } from './components/Schedule/SchedulePage.jsx';
 import { SponsorshipPage } from './components/Sponsorship/SponsorshipPage.jsx';
 import { AttendeeBadgePage } from './components/AttendeeBadge/AttendeeBadgePage.jsx';
+import { ChampionsPage } from './components/Champions/ChampionsPage.jsx';
 import { NotFoundPage } from './components/NotFound/NotFoundPage.jsx';
 import { isKnownRoute, normalizePath, scrollToSection } from './utils/sectionRouter.js';
+
+const resolveViewFromLocation = (loc) => {
+  if (!loc) return 'dnc-brutal';
+  const path = normalizePath(loc.pathname);
+  if (!isKnownRoute(path)) return 'not-found';
+
+  const search = (loc.search || '').toLowerCase();
+  const hash = (loc.hash || '').toLowerCase();
+
+  if (search.includes('view=coc') || hash.includes('coc') || hash.includes('code-of-conduct') || path.includes('code-of-conduct')) {
+    return 'coc';
+  }
+  if (search.includes('view=privacy') || hash.includes('privacy') || path.includes('privacy')) {
+    return 'privacy';
+  }
+  if (search.includes('view=schedule') || hash.includes('schedule-view') || hash.includes('schedule-page') || path === '/schedule-page') {
+    return 'schedule';
+  }
+  if (search.includes('view=sponsorship') || search.includes('view=sponshirp') || hash.includes('sponsorship') || hash.includes('sponshirp') || path === '/sponsorship' || path === '/sponshirp' || path === '/sponsorships') {
+    return 'sponsorship';
+  }
+  if (search.includes('view=badge') || path === '/badge-studio' || path === '/badge-page') {
+    return 'badge';
+  }
+  if (
+    search.includes('view=champions') ||
+    search.includes('view=referral') ||
+    hash.includes('champions') ||
+    path === '/champions' ||
+    path === '/referral' ||
+    path === '/referrals' ||
+    path === '/referral-contest' ||
+    path === '/leaderboard'
+  ) {
+    return 'champions';
+  }
+  return 'dnc-brutal';
+};
 
 export const App = () => {
   const [currentView, setCurrentView] = useState(() => {
     if (typeof window !== 'undefined') {
-      const path = normalizePath(window.location.pathname);
-      
-      // If path is not recognized, show the not-found view
-      if (!isKnownRoute(path)) {
-        return 'not-found';
-      }
-
-      const search = window.location.search.toLowerCase();
-      const hash = window.location.hash.toLowerCase();
-      if (search.includes('view=coc') || hash.includes('coc') || hash.includes('code-of-conduct') || path.includes('code-of-conduct')) {
-        return 'coc';
-      }
-      if (search.includes('view=privacy') || hash.includes('privacy') || path.includes('privacy')) {
-        return 'privacy';
-      }
-      if (search.includes('view=schedule') || hash.includes('schedule-view') || hash.includes('schedule-page') || path === '/schedule-page') {
-        return 'schedule';
-      }
-      if (search.includes('view=sponsorship') || search.includes('view=sponshirp') || hash.includes('sponsorship') || hash.includes('sponshirp') || path === '/sponsorship' || path === '/sponshirp' || path === '/sponsorships') {
-        return 'sponsorship';
-      }
-      if (search.includes('view=badge') || path === '/badge-studio' || path === '/badge-page') {
-        return 'badge';
-      }
-      return 'dnc-brutal';
+      return resolveViewFromLocation(window.location);
     }
     return 'dnc-brutal';
   });
 
   useEffect(() => {
     const checkAndHandleRoute = () => {
-      const path = normalizePath(window.location.pathname);
-      
-      if (!isKnownRoute(path)) {
-        setCurrentView('not-found');
-        return;
-      }
-
-      const hash = window.location.hash.toLowerCase();
-      const search = window.location.search.toLowerCase();
-      if (search.includes('view=coc') || hash.includes('coc') || hash.includes('code-of-conduct') || path.includes('code-of-conduct')) {
-        setCurrentView('coc');
-      } else if (search.includes('view=privacy') || hash.includes('privacy') || path.includes('privacy')) {
-        setCurrentView('privacy');
-      } else if (search.includes('view=schedule') || hash.includes('schedule-view') || hash.includes('schedule-page') || path === '/schedule-page') {
-        setCurrentView('schedule');
-      } else if (search.includes('view=sponsorship') || search.includes('view=sponshirp') || hash.includes('sponsorship') || hash.includes('sponshirp') || path === '/sponsorship' || path === '/sponshirp' || path === '/sponsorships') {
-        setCurrentView('sponsorship');
-      } else if (search.includes('view=badge') || path === '/badge-studio' || path === '/badge-page') {
-        setCurrentView('badge');
-      } else {
-        setCurrentView('dnc-brutal');
-      }
+      setCurrentView(resolveViewFromLocation(window.location));
     };
 
     checkAndHandleRoute();
@@ -123,6 +117,11 @@ export const App = () => {
   // 2.2 Dedicated Attendee Badge Studio Page
   if (currentView === 'badge') {
     return <AttendeeBadgePage onBack={switchToDncBrutal} />;
+  }
+
+  // 2.3 Champions Referral Contest & Leaderboard Page
+  if (currentView === 'champions') {
+    return <ChampionsPage onBack={switchToDncBrutal} />;
   }
 
   // 3. Main Conference DevFest Experience (Permanent Default)

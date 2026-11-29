@@ -2,21 +2,41 @@ import React, { useState } from 'react';
 import { X, ExternalLink, ShieldCheck, RefreshCw, Ticket } from 'lucide-react';
 import { KONFHUB_EVENT_URL, KONFHUB_WIDGET_URL } from '../../utils/konfhubApi.js';
 
-export const KonfhubCheckoutModal = ({ isOpen, onClose, selectedTicketId = null }) => {
+export const KonfhubCheckoutModal = ({
+  isOpen,
+  onClose,
+  selectedTicketId = null,
+  selectedTicket = null,
+}) => {
   const [isLoading, setIsLoading] = useState(true);
   const [iframeError, setIframeError] = useState(false);
 
   if (!isOpen) return null;
 
-  // If a specific ticket ID is selected, route to targeted KonfHub pass checkout
+  const resolvedTicketId = selectedTicket?.id ?? selectedTicketId;
+  const resolvedTicketName = selectedTicket?.name || null;
+  const resolvedTicketPrice =
+    selectedTicket?.price !== undefined
+      ? `${selectedTicket.currencySymbol || '₹'}${selectedTicket.price}`
+      : null;
+
+  // Scope checkout strictly to the selected ticket when provided
   let widgetSrc = KONFHUB_WIDGET_URL;
-  if (selectedTicketId === 127439 || selectedTicketId === '127439' || selectedTicketId === 'regular') {
-    widgetSrc = 'https://konfhub.com/widget/dnc26?desc=true&tickets=127439,127442';
-  } else if (selectedTicketId === 127441 || selectedTicketId === '127441' || selectedTicketId === 'premium') {
+  if (resolvedTicketId === 127439 || resolvedTicketId === '127439' || resolvedTicketId === 'regular') {
+    widgetSrc = 'https://konfhub.com/widget/dnc26?desc=true&tickets=127439';
+  } else if (resolvedTicketId === 127441 || resolvedTicketId === '127441' || resolvedTicketId === 'premium') {
     widgetSrc = 'https://konfhub.com/widget/dnc26?desc=true&tickets=127441';
-  } else if (selectedTicketId) {
-    widgetSrc = `${KONFHUB_WIDGET_URL}?ticketId=${selectedTicketId}`;
+  } else if (resolvedTicketId) {
+    widgetSrc = `${KONFHUB_WIDGET_URL}?desc=true&tickets=${resolvedTicketId}`;
   }
+
+  const headerTitle = resolvedTicketName
+    ? `${resolvedTicketName}${resolvedTicketPrice ? ` (${resolvedTicketPrice})` : ''} · Checkout`
+    : '.NET Conf 2026 · Ticket Booking';
+
+  const noticeText = resolvedTicketName
+    ? `${resolvedTicketName} · Instant confirmation`
+    : 'Regular & VIP passes available';
 
   return (
     <div
@@ -39,7 +59,7 @@ export const KonfhubCheckoutModal = ({ isOpen, onClose, selectedTicketId = null 
             </span>
             <div>
               <h3 className="font-sans font-black text-sm sm:text-base text-[#120838] leading-tight">
-                .NET Conf 2026 · Ticket Booking
+                {headerTitle}
               </h3>
               <p className="font-mono text-[10.5px] sm:text-xs text-stone-700 flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 inline" />
@@ -75,7 +95,7 @@ export const KonfhubCheckoutModal = ({ isOpen, onClose, selectedTicketId = null 
         <div className="bg-[#FAF5FF] border-b-2 border-black/15 px-3.5 py-2 sm:px-5 flex flex-wrap items-center justify-between text-[11px] sm:text-xs font-mono text-[#512BD4] shrink-0 gap-2">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Regular &amp; VIP passes live · Early Bird Sold Out</span>
+            <span>{noticeText}</span>
           </span>
           <a
             href={KONFHUB_EVENT_URL}

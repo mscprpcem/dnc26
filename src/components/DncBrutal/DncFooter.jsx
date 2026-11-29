@@ -12,6 +12,12 @@ import { scrollToSection } from '../../utils/sectionRouter.js';
 export const DncFooter = () => {
   const handleScrollTo = (e, target) => {
     e.preventDefault();
+    const targetId = target.replace(/^\//, '');
+    if (typeof document !== 'undefined' && !document.getElementById(targetId)) {
+      window.history.pushState({}, '', target);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      return;
+    }
     scrollToSection(target, true);
   };
 
@@ -79,6 +85,7 @@ export const DncFooter = () => {
               <a href="/badge" onClick={(e) => handleScrollTo(e, '/badge')}>Attendee Badge Studio</a>
               <a href="/sponsors" onClick={(e) => handleScrollTo(e, '/sponsors')}>Sponsors &amp; Partners</a>
               <a href="/sponsorship" onClick={(e) => handlePageNavigation(e, '/sponsorship')}>Sponsorship Prospectus</a>
+              <a href="/champions" onClick={(e) => handlePageNavigation(e, '/champions')}>Champions Referral Contest</a>
               <a href="/press-kit.pdf" target="_blank" rel="noopener noreferrer">Official Press Kit (PDF)</a>
               <a href="https://sessionize.com/dnc26/" target="_blank" rel="noopener noreferrer">Call for Speakers (Sessionize)</a>
             </div>

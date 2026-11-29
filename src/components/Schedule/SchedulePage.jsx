@@ -76,8 +76,12 @@ export const SchedulePage = ({ onBack }) => {
             </button>
 
             <a
-              href="#register"
-              onClick={handleBackToHome}
+              href="/tickets"
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState({}, '', '/tickets');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
               className="px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-black uppercase bg-[#00E5FF] hover:bg-[#33EAFF] text-black border-[2px] border-black shadow-[2.5px_2.5px_0px_0px_#000] hover:shadow-[1px_1px_0px_0px_#000] transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <span>REGISTER</span>
