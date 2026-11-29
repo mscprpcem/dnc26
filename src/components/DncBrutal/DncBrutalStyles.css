@@ -4283,3 +4283,68 @@ body:has(.modal-container-wrapper) button[aria-label="Scroll to top"] {
     font-size: 0.68rem;
   }
 }
+
+/* ============================================================
+   CHAMPIONS PAGE RESPONSIVE MEDIA QUERIES
+   ============================================================ */
+.champions-page .btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .champions-page .section {
+    padding-block: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .champions-topbar {
+    padding: 0.55rem 0.75rem !important;
+  }
+
+  .champions-topbar .btn--sm {
+    min-height: 36px !important;
+    padding: 0.4rem 0.8rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  .champions-topbar .champions-btn-share {
+    min-width: 38px !important;
+    padding: 0.4rem 0.6rem !important;
+  }
+
+  .champions-leaderboard-table th,
+  .champions-leaderboard-table td {
+    padding: 0.75rem 0.7rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  .champions-reward-card,
+  .champions-eligibility-card,
+  .champions-rules-card {
+    padding: 1.15rem 1rem !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .champions-topbar {
+    padding: 0.5rem 0.6rem !important;
+  }
+
+  .champions-topbar .btn--sm {
+    min-height: 34px !important;
+    padding: 0.35rem 0.68rem !important;
+    font-size: 0.76rem !important;
+  }
+
+  .champions-topbar .champions-btn-share {
+    min-width: 34px !important;
+    padding: 0.35rem 0.5rem !important;
+  }
+
+  .champions-leaderboard-table th,
+  .champions-leaderboard-table td {
+    padding: 0.65rem 0.55rem !important;
+    font-size: 0.76rem !important;
+  }
+}

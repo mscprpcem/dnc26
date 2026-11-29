@@ -147,23 +147,24 @@ export const ChampionsPage = ({ onBack }) => {
   const minQualifier = campaign.minReferralsToQualify || 10;
 
   return (
-    <div className="dnc-fest-canvas min-h-screen text-[#120838] font-sans selection:bg-[#512BD4] selection:text-white flex flex-col justify-between">
+    <div className="dnc-fest-canvas champions-page min-h-screen text-[#120838] font-sans selection:bg-[#512BD4] selection:text-white flex flex-col justify-between">
       <div className="grain-overlay" aria-hidden="true"></div>
       <DncWarliSprites />
 
       {/* Top Sticky Bar */}
-      <header className="sticky top-0 z-50 bg-[#FAF8F5]/90 backdrop-blur-md border-b-2 border-black/10 px-4 sm:px-6 lg:px-10 py-3">
-        <div className="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-3">
+      <header className="champions-topbar sticky top-0 z-50 bg-[#FAF8F5]/90 backdrop-blur-md border-b-2 border-black/10 px-3 sm:px-6 lg:px-10 py-2.5 sm:py-3">
+        <div className="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
           <button
             type="button"
             onClick={handleGoBack}
-            className="btn btn--gold btn--sm cursor-pointer inline-flex items-center gap-2"
+            className="btn btn--gold btn--sm champions-btn-back cursor-pointer inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to .NET Conf 2026</span>
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <span className="hidden sm:inline">Back to .NET Conf 2026</span>
+            <span className="sm:hidden">Back</span>
           </button>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <div className="hidden lg:flex items-center gap-2 border-r border-black/15 pr-3 text-xs font-mono font-bold text-stone-600">
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-[#512BD4]" />
@@ -179,13 +180,13 @@ export const ChampionsPage = ({ onBack }) => {
             <button
               type="button"
               onClick={handleSharePage}
-              className="btn btn--ghost btn--sm cursor-pointer"
+              className="btn btn--ghost btn--sm champions-btn-share cursor-pointer whitespace-nowrap shrink-0"
               title="Share Champions Leaderboard"
             >
               {copiedPageLink ? (
-                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               ) : (
-                <Share2 className="w-3.5 h-3.5" />
+                <Share2 className="w-3.5 h-3.5 shrink-0" />
               )}
               <span className="hidden sm:inline">{copiedPageLink ? 'Copied!' : 'Share'}</span>
             </button>
@@ -193,10 +194,10 @@ export const ChampionsPage = ({ onBack }) => {
             <a
               href="#champions-tickets"
               onClick={handleGoToTickets}
-              className="btn btn--primary btn--sm cursor-pointer"
+              className="btn btn--primary btn--sm champions-btn-join cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Join Contest</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </a>
           </div>
         </div>
@@ -301,7 +302,7 @@ export const ChampionsPage = ({ onBack }) => {
                 </div>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse">
+                  <table className="champions-leaderboard-table w-full text-left border-collapse">
                     <thead>
                       <tr className="bg-[#120838] text-white font-mono text-xs uppercase tracking-wider">
                         <th className="py-3.5 px-4 sm:px-6 w-24">Rank</th>
@@ -429,7 +430,7 @@ export const ChampionsPage = ({ onBack }) => {
                 return (
                   <div
                     key={item.rank || idx}
-                    className={`sticker sticker--hover p-6 flex flex-col justify-between bg-white relative ${
+                    className={`sticker sticker--hover champions-reward-card p-6 flex flex-col justify-between bg-white relative ${
                       isWinner ? 'border-[2.5px] border-[#512BD4]' : ''
                     }`}
                     style={{
@@ -466,7 +467,7 @@ export const ChampionsPage = ({ onBack }) => {
             </div>
 
             <div
-              className="sticker mt-7 p-5 sm:p-6 bg-[#FFF4C2]"
+              className="sticker champions-eligibility-card mt-7 p-5 sm:p-6 bg-[#FFF4C2]"
               style={{ borderColor: '#120838', boxShadow: '5px 5px 0 #120838' }}
             >
               <h3 className="h-sub mb-3" style={{ fontSize: '1.15rem' }}>
@@ -526,7 +527,7 @@ export const ChampionsPage = ({ onBack }) => {
               {/* Rules */}
               <div className="lg:col-span-7" id="rules">
                 <div
-                  className="sticker p-6 sm:p-7 bg-white"
+                  className="sticker champions-rules-card p-6 sm:p-7 bg-white"
                   style={{ borderColor: '#120838', boxShadow: '6px 6px 0 #120838' }}
                 >
                   <h3 className="h-sub mb-4" style={{ fontSize: '1.35rem' }}>
