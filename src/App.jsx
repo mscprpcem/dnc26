@@ -1,13 +1,23 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { DncBrutalPage } from './components/DncBrutal/DncBrutalPage.jsx';
-import { CodeOfConductPage } from './components/CodeOfConduct/CodeOfConductPage.jsx';
-import { PrivacyPolicyPage } from './components/PrivacyPolicy/PrivacyPolicyPage.jsx';
-import { SchedulePage } from './components/Schedule/SchedulePage.jsx';
-import { SponsorshipPage } from './components/Sponsorship/SponsorshipPage.jsx';
-import { AttendeeBadgePage } from './components/AttendeeBadge/AttendeeBadgePage.jsx';
-import { ChampionsPage } from './components/Champions/ChampionsPage.jsx';
-import { NotFoundPage } from './components/NotFound/NotFoundPage.jsx';
 import { isKnownRoute, normalizePath, scrollToSection } from './utils/sectionRouter.js';
+
+const CodeOfConductPage = lazy(() => import('./components/CodeOfConduct/CodeOfConductPage.jsx'));
+const PrivacyPolicyPage = lazy(() => import('./components/PrivacyPolicy/PrivacyPolicyPage.jsx'));
+const SchedulePage = lazy(() => import('./components/Schedule/SchedulePage.jsx'));
+const SponsorshipPage = lazy(() => import('./components/Sponsorship/SponsorshipPage.jsx'));
+const AttendeeBadgePage = lazy(() => import('./components/AttendeeBadge/AttendeeBadgePage.jsx'));
+const ChampionsPage = lazy(() => import('./components/Champions/ChampionsPage.jsx'));
+const NotFoundPage = lazy(() => import('./components/NotFound/NotFoundPage.jsx'));
+
+const SubpageLoader = () => (
+  <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center p-6">
+    <div className="inline-flex items-center gap-3 px-5 py-3 bg-white border-2 border-[#120838] rounded-xl shadow-[4px_4px_0px_#512BD4] font-mono text-xs font-bold text-[#120838]">
+      <span className="w-3 h-3 rounded-full bg-[#512BD4] animate-ping" aria-hidden="true" />
+      <span>Loading page...</span>
+    </div>
+  </div>
+);
 
 const resolveViewFromLocation = (loc) => {
   if (!loc) return 'dnc-brutal';
@@ -82,46 +92,72 @@ export const App = () => {
   // 0. 404 / Not Found Interstitial Page
   if (currentView === 'not-found') {
     return (
-      <NotFoundPage 
-        onRedirectHome={switchToDncBrutal}
-        onNavigateToSection={(target) => {
-          switchToDncBrutal();
-          setTimeout(() => {
-            scrollToSection(target);
-          }, 150);
-        }}
-      />
+      <Suspense fallback={<SubpageLoader />}>
+        <NotFoundPage
+          onRedirectHome={switchToDncBrutal}
+          onNavigateToSection={(target) => {
+            switchToDncBrutal();
+            setTimeout(() => {
+              scrollToSection(target);
+            }, 150);
+          }}
+        />
+      </Suspense>
     );
   }
 
   // 1. Code of Conduct Page
   if (currentView === 'coc') {
-    return <CodeOfConductPage onBack={switchToDncBrutal} />;
+    return (
+      <Suspense fallback={<SubpageLoader />}>
+        <CodeOfConductPage onBack={switchToDncBrutal} />
+      </Suspense>
+    );
   }
 
   // 1.1 Privacy Policy Page
   if (currentView === 'privacy') {
-    return <PrivacyPolicyPage onBack={switchToDncBrutal} />;
+    return (
+      <Suspense fallback={<SubpageLoader />}>
+        <PrivacyPolicyPage onBack={switchToDncBrutal} />
+      </Suspense>
+    );
   }
 
   // 2. Standalone Schedule Page
   if (currentView === 'schedule') {
-    return <SchedulePage onBack={switchToDncBrutal} />;
+    return (
+      <Suspense fallback={<SubpageLoader />}>
+        <SchedulePage onBack={switchToDncBrutal} />
+      </Suspense>
+    );
   }
 
   // 2.1 Standalone Sponsorship & Benefits Page
   if (currentView === 'sponsorship') {
-    return <SponsorshipPage onBack={switchToDncBrutal} />;
+    return (
+      <Suspense fallback={<SubpageLoader />}>
+        <SponsorshipPage onBack={switchToDncBrutal} />
+      </Suspense>
+    );
   }
 
   // 2.2 Dedicated Attendee Badge Studio Page
   if (currentView === 'badge') {
-    return <AttendeeBadgePage onBack={switchToDncBrutal} />;
+    return (
+      <Suspense fallback={<SubpageLoader />}>
+        <AttendeeBadgePage onBack={switchToDncBrutal} />
+      </Suspense>
+    );
   }
 
   // 2.3 Champions Referral Contest & Leaderboard Page
   if (currentView === 'champions') {
-    return <ChampionsPage onBack={switchToDncBrutal} />;
+    return (
+      <Suspense fallback={<SubpageLoader />}>
+        <ChampionsPage onBack={switchToDncBrutal} />
+      </Suspense>
+    );
   }
 
   // 3. Main Conference DevFest Experience (Permanent Default)

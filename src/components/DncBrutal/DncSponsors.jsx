@@ -623,9 +623,11 @@ export const DncSponsors = () => {
               </a>
               <a
                 className="btn btn--ghost btn--sm inline-flex items-center gap-1.5"
-                href="mailto:dotnetconfamt@prpotepatilengg.ac.in?subject=Sponsorship%20Inquiry%20-%20.NET%20Conf%202026"
+                href="/press-kit.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <span>Download Sponsor Deck</span>
+                <span>Official Press Kit (PDF)</span>
                 <svg className="btn__arrow" width="16" height="16" aria-hidden="true">
                   <use href="#i-arrow" />
                 </svg>

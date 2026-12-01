@@ -24,7 +24,7 @@ export const DncRegisterCTA = ({ onOpenRegister }) => {
         </p>
         <h2>Book Your Seat for .NET Conf 2026.</h2>
         <p className="lede" style={{ color: '#FFFFFF', marginTop: '1rem', textAlign: 'center', maxWidth: '52ch' }}>
-          Generative AI &amp; Agents, GitHub Copilot, Azure Cloud Architecture, and Modern .NET. Passes are live — choose Early Bird, Regular, or VIP All-Access.
+          Generative AI &amp; Agents, GitHub Copilot, Azure Cloud Architecture, and Modern .NET. Passes are live — book your Regular Ticket or VIP Pass today.
         </p>
 
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', marginTop: '2rem' }}>

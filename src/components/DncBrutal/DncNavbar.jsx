@@ -63,7 +63,8 @@ export const DncNavbar = ({ onOpenRegister }) => {
       path.includes('leaderboard');
 
     if (isStandaloneSubpage) {
-      window.location.href = href;
+      window.history.pushState({}, '', href);
+      window.dispatchEvent(new PopStateEvent('popstate'));
       return;
     }
 

@@ -44,6 +44,12 @@ export const DncAgenda = () => {
         barWidth: '50%',
       },
       {
+        time: '17:15 – 17:30',
+        title: 'Tech Quiz',
+        desc: 'Interactive general technology quiz across AI, cloud, data, and developer platforms.',
+        isConfirmed: true,
+      },
+      {
         time: '17:30',
         title: 'Day 1 Closing · Wrap-up & Networking',
         desc: 'Day 1 session recap, community discussions, and preview for Day 2.',
@@ -259,7 +265,7 @@ export const DncAgenda = () => {
                   </span>
                 ) : (
                   <span className="timeline-badge--aging">
-                    AGING
+                    TBA
                   </span>
                 )}
               </div>

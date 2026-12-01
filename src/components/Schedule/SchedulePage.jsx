@@ -166,7 +166,10 @@ export const SchedulePage = ({ onBack }) => {
             </div>
             <button
               type="button"
-              onClick={handleBackToHome}
+              onClick={() => {
+                window.history.pushState({}, '', '/venue');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
               className="text-xs font-mono font-bold text-[#512BD4] hover:underline inline-flex items-center gap-1 self-start cursor-pointer"
             >
               <span>View Venue &amp; Directions</span>

@@ -132,31 +132,26 @@ export const scrollToSection = (target, updateHistory = true) => {
     }
   }
 
-  if (targetId === 'code-of-conduct' || path === '/code-of-conduct' || targetId === 'coc') {
-    window.location.hash = '#code-of-conduct';
-    return;
-  }
+  const standaloneRedirects = {
+    'code-of-conduct': '/code-of-conduct',
+    'coc': '/code-of-conduct',
+    'privacy-policy': '/privacy-policy',
+    'privacy': '/privacy-policy',
+    'schedule-page': '/schedule-page',
+    'badge-studio': '/badge-studio',
+    'sponsorship-page': '/sponsorship',
+    'sponsorship': '/sponsorship',
+    'sponshirp': '/sponsorship',
+    'champions-page': '/champions',
+    'champions': '/champions',
+  };
 
-  if (targetId === 'sponsorship-page' || targetId === 'sponsorship' || path === '/sponsorship' || path === '/sponshirp' || path === '/sponsorships') {
-    if (window.location.pathname !== '/sponsorship') {
-      window.history.pushState({ path: '/sponsorship', sectionId: 'sponsorship-page' }, '', '/sponsorship');
-      window.dispatchEvent(new PopStateEvent('popstate'));
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    return;
-  }
+  const standaloneTarget =
+    standaloneRedirects[targetId] || standaloneRedirects[path.replace(/^\//, '')];
 
-  if (
-    targetId === 'champions-page' ||
-    targetId === 'champions' ||
-    path === '/champions' ||
-    path === '/referral' ||
-    path === '/referrals' ||
-    path === '/referral-contest' ||
-    path === '/leaderboard'
-  ) {
-    if (window.location.pathname !== '/champions') {
-      window.history.pushState({ path: '/champions', sectionId: 'champions-page' }, '', '/champions');
+  if (standaloneTarget) {
+    if (window.location.pathname !== standaloneTarget) {
+      window.history.pushState({ path: standaloneTarget, sectionId: targetId }, '', standaloneTarget);
       window.dispatchEvent(new PopStateEvent('popstate'));
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });

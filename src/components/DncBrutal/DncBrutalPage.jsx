@@ -15,6 +15,7 @@ import DncPastHighlights from './DncPastHighlights.jsx';
 import DncAgenda from './DncAgenda.jsx';
 import DncCommunity from './DncCommunity.jsx';
 import DncSponsors from './DncSponsors.jsx';
+import DncVenue from './DncVenue.jsx';
 import DncFAQ from './DncFAQ.jsx';
 import DncRegisterCTA from './DncRegisterCTA.jsx';
 import DncFooter from './DncFooter.jsx';
@@ -170,6 +171,9 @@ export const DncBrutalPage = () => {
 
         {/* 13. Sponsors & Partners Tiered Cards */}
         <DncSponsors />
+
+        {/* 13.5. Conference Venue & Campus Directions */}
+        <DncVenue />
 
         {/* 14. Interactive FAQ Accordion */}
         <DncFAQ />

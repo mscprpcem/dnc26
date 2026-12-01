@@ -484,6 +484,12 @@ export const CodeOfConductPage = ({ onBack }) => {
                   </div>
                   <a
                     href="/privacy-policy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.history.pushState({}, '', '/privacy-policy');
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
                     className="btn btn--primary btn--sm cursor-pointer shrink-0"
                   >
                     <span>Read Privacy Policy</span>

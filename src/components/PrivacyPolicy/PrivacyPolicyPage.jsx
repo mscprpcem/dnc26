@@ -507,7 +507,21 @@ export const PrivacyPolicyPage = ({ onBack }) => {
                   </div>
 
                   <div className="pt-3 border-t border-black/20 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-stone-800">
-                    <span>Also read our <a href="/code-of-conduct" className="underline font-bold text-[#512BD4]">Code of Conduct</a></span>
+                    <span>
+                      Also read our{' '}
+                      <a
+                        href="/code-of-conduct"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          window.history.pushState({}, '', '/code-of-conduct');
+                          window.dispatchEvent(new PopStateEvent('popstate'));
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="underline font-bold text-[#512BD4]"
+                      >
+                        Code of Conduct
+                      </a>
+                    </span>
                     <span>PRPCEM Campus, Amravati</span>
                   </div>
                 </section>
@@ -520,6 +534,12 @@ export const PrivacyPolicyPage = ({ onBack }) => {
                   </div>
                   <a
                     href="/code-of-conduct"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.history.pushState({}, '', '/code-of-conduct');
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
                     className="btn btn--primary btn--sm cursor-pointer shrink-0"
                   >
                     <span>Read Code of Conduct</span>

@@ -592,6 +592,7 @@ export const SponsorshipPage = ({ onBack }) => {
         { value: 'PLATINUM SPONSOR (₹1,00,000)', label: 'PLATINUM SPONSOR', price: '₹1,00,000', badgeClass: 'bg-[#EDE9FE] text-[#512BD4]' },
         { value: 'GOLD SPONSOR (₹50,000)', label: 'GOLD SPONSOR', price: '₹50,000', badgeClass: 'bg-[#FEF3C7] text-[#92400E]' },
         { value: 'SILVER SPONSOR (₹25,000)', label: 'SILVER SPONSOR', price: '₹25,000', badgeClass: 'bg-[#F1F5F9] text-[#334155]' },
+        { value: 'BRONZE SPONSOR (₹15,000)', label: 'BRONZE SPONSOR', price: '₹15,000', badgeClass: 'bg-[#FFEDD5] text-[#C2410C]' },
         { value: 'Community & Ecosystem Partner', label: 'Community & Ecosystem Partner', price: 'In-Kind', badgeClass: 'bg-[#E0F2FE] text-[#0369A1]' },
       ],
     },

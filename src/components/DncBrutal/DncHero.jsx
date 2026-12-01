@@ -153,7 +153,7 @@ export const DncHero = ({ onOpenRegister }) => {
                 </svg>
               </span>
               <b>Tickets are live</b>
-              <span>Early Bird, Regular &amp; VIP passes available now. Limited delegate seats.</span>
+              <span>Regular &amp; VIP passes available now. Limited delegate seats.</span>
               <a
                 href="/tickets"
                 onClick={(e) => {

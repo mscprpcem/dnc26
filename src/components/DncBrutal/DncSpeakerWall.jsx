@@ -128,9 +128,9 @@ export const DncSpeakerWall = () => {
                       {speaker.name}
                     </h3>
                     <p className="font-sans font-bold text-xs text-stone-700 mt-1.5 leading-snug">
-                      Staff Engineer, Infrastructure,{' '}
-                      <span style={{ color: '#635BFF' }} className="font-black">
-                        Stripe
+                      {speaker.role},{' '}
+                      <span style={{ color: speaker.companyColor || '#635BFF' }} className="font-black">
+                        {speaker.company}
                       </span>
                     </p>
                   </>
@@ -194,9 +194,9 @@ export const DncSpeakerWall = () => {
                 </h3>
 
                 <p className="font-sans font-bold text-xs sm:text-sm text-stone-700 mt-1 leading-snug">
-                  Staff Engineer, Infrastructure,{' '}
-                  <span style={{ color: '#635BFF' }} className="font-black">
-                    Stripe
+                  {selectedSpeaker.role},{' '}
+                  <span style={{ color: selectedSpeaker.companyColor || '#635BFF' }} className="font-black">
+                    {selectedSpeaker.company}
                   </span>
                 </p>
               </div>

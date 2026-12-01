@@ -21,8 +21,8 @@ export const DncFAQ = () => {
       a: 'Every delegate pass includes access to all technical sessions, keynotes, interactive code labs, catered lunch with morning/evening high tea, the official .NET Bot swag kit, and a verified certificate of participation.',
     },
     {
-      q: 'Is there a student discount for delegate passes?',
-      a: 'Yes! We offer a dedicated Super Early Bird Student Pass at an exclusive 50% discount (₹299). Make sure to carry your college student ID card on the day of the event for check-in verification.',
+      q: 'What delegate passes are available and is there a student rate?',
+      a: 'Our Early Bird Pass (₹200) is sold out. Regular Tickets (₹250) and VIP Passes (₹500) are currently open for students, faculty, and working professionals—including full 2-day access, welcome kit, meals, and digital credentials.',
     },
     {
       q: 'Can our college group or dev team book passes together?',
@@ -36,7 +36,20 @@ export const DncFAQ = () => {
       q: 'How can I submit a talk proposal or become a sponsor?',
       a: (
         <>
-          Our Call for Speakers is open on Sessionize for 40-minute deep dives and 20-minute lightning sessions. For sponsorship opportunities, download our deck from the Partners section or email us at{' '}
+          Our Call for Speakers is open on Sessionize for 40-minute deep dives and 20-minute lightning sessions. For sponsorship opportunities, explore our{' '}
+          <a
+            href="/sponsorship"
+            onClick={(e) => {
+              e.preventDefault();
+              window.history.pushState({}, '', '/sponsorship');
+              window.dispatchEvent(new PopStateEvent('popstate'));
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="text-[#512BD4] font-bold underline hover:text-[#4122AA] transition-colors"
+          >
+            Sponsorship Prospectus
+          </a>{' '}
+          or email us at{' '}
           <a
             href="mailto:dotnetconfamt@prpotepatilengg.ac.in"
             className="text-[#512BD4] font-bold underline hover:text-[#4122AA] transition-colors"
