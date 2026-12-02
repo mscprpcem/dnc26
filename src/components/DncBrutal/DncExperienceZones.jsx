@@ -41,14 +41,14 @@ const experienceZones = [
   {
     id: 'stack-trace',
     name: 'STACK TRACE',
-    category: 'Knowledge Zone',
+    category: 'Open Source & Knowledge',
     icon: BookOpen,
     themeColor: '#D97706',
     accentBg: '#FEF3C7',
     accentBorder: '#D97706',
     badgeText: '#B45309',
     cardBackBg: '#FFFDF5',
-    description: 'Interactive developer knowledge and book zone featuring modern .NET, cloud architecture, and AI engineering resources.',
+    description: 'Explore open-source projects, community repositories, and contribution showcases alongside modern .NET, cloud, and AI knowledge resources.',
   },
 ];
 
