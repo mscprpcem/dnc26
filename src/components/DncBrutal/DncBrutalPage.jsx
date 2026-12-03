@@ -17,6 +17,7 @@ import DncCommunity from './DncCommunity.jsx';
 import DncSponsors from './DncSponsors.jsx';
 import DncVenue from './DncVenue.jsx';
 import DncFAQ from './DncFAQ.jsx';
+import DncSwags from './DncSwags.jsx';
 import DncRegisterCTA from './DncRegisterCTA.jsx';
 import DncFooter from './DncFooter.jsx';
 import DncAttendeeBadge from './DncAttendeeBadge.jsx';
@@ -177,6 +178,9 @@ export const DncBrutalPage = () => {
 
         {/* 14. Interactive FAQ Accordion */}
         <DncFAQ />
+
+        {/* 14.5. Conference Swags Preview (Coming Soon) */}
+        <DncSwags />
 
         {/* 15. Final Grand Ticket Call to Action with Dancing Figures */}
         <DncRegisterCTA

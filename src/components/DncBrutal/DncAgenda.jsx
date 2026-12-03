@@ -1,8 +1,157 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Calendar } from 'lucide-react';
+
+const STICKY_TOP_PX = 74;
+const SWITCH_TO_DAY2 = 0.5;
+const SWITCH_TO_DAY1 = 0.42;
+
+/**
+ * Tall Neo-Brutalist curly bracket framing the active side of the timeline board.
+ */
+const TimelineCurlyBrace = ({ side, isActive }) => (
+  <div
+    aria-hidden="true"
+    className={`timeline-brace timeline-brace--${side} ${isActive ? 'is-active' : 'is-inactive'}`}
+  >
+    <div className="timeline-brace__inner">
+      <svg viewBox="0 0 28 24" className="timeline-brace__cap" fill="none">
+        <path
+          d="M 14 24 L 14 14 C 14 6.5, 17.5 3.5, 25 3.5"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+
+      <svg viewBox="0 0 28 10" preserveAspectRatio="none" className="timeline-brace__spine" fill="none">
+        <line
+          x1="14"
+          y1="-1"
+          x2="14"
+          y2="11"
+          stroke="currentColor"
+          strokeWidth="3"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+
+      <svg viewBox="0 0 28 40" className="timeline-brace__mid" fill="none">
+        <path
+          d="M 14 0 C 14 12, 10 17.5, 3 20 C 10 22.5, 14 28, 14 40"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+
+      <svg viewBox="0 0 28 10" preserveAspectRatio="none" className="timeline-brace__spine" fill="none">
+        <line
+          x1="14"
+          y1="-1"
+          x2="14"
+          y2="11"
+          stroke="currentColor"
+          strokeWidth="3"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+
+      <svg viewBox="0 0 28 24" className="timeline-brace__cap" fill="none">
+        <path
+          d="M 14 0 L 14 10 C 14 17.5, 17.5 20.5, 25 20.5"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+    </div>
+  </div>
+);
 
 export const DncAgenda = () => {
   const [activeDay, setActiveDay] = useState(1);
+  const trackRef = useRef(null);
+  const pinRef = useRef(null);
+  const boardRef = useRef(null);
+  const activeDayRef = useRef(1);
+  const lockUntilRef = useRef(0);
+
+  activeDayRef.current = activeDay;
+
+  useEffect(() => {
+    let rafId = null;
+
+    const syncFromScroll = () => {
+      rafId = null;
+      const trackEl = trackRef.current;
+      const pinEl = pinRef.current;
+      if (!trackEl || !pinEl) return;
+
+      const travel = trackEl.offsetHeight - pinEl.offsetHeight;
+      if (travel <= 160) {
+        boardRef.current?.style.setProperty('--agenda-progress', '0');
+        return;
+      }
+
+      const rect = trackEl.getBoundingClientRect();
+      const rawProgress = (STICKY_TOP_PX - rect.top) / travel;
+      const clampedProgress = Math.max(0, Math.min(1, rawProgress));
+      boardRef.current?.style.setProperty('--agenda-progress', clampedProgress.toFixed(4));
+
+      if (performance.now() < lockUntilRef.current) return;
+
+      const current = activeDayRef.current;
+      if (current === 1 && clampedProgress >= SWITCH_TO_DAY2) {
+        activeDayRef.current = 2;
+        setActiveDay(2);
+      } else if (current === 2 && clampedProgress <= SWITCH_TO_DAY1) {
+        activeDayRef.current = 1;
+        setActiveDay(1);
+      }
+    };
+
+    const scheduleSync = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(syncFromScroll);
+    };
+
+    syncFromScroll();
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleSync);
+      window.removeEventListener('resize', scheduleSync);
+    };
+  }, []);
+
+  const handleDaySelect = (day) => {
+    activeDayRef.current = day;
+    setActiveDay(day);
+
+    const trackEl = trackRef.current;
+    const pinEl = pinRef.current;
+    if (!trackEl || !pinEl) return;
+
+    const travel = trackEl.offsetHeight - pinEl.offsetHeight;
+    if (travel <= 160) return;
+
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const trackDocTop = window.scrollY + trackEl.getBoundingClientRect().top;
+    const targetRatio = day === 1 ? 0.14 : 0.72;
+    const targetScrollY = Math.max(0, trackDocTop - STICKY_TOP_PX + travel * targetRatio);
+
+    lockUntilRef.current = reducedMotion ? 0 : performance.now() + 650;
+    window.scrollTo({
+      top: targetScrollY,
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    });
+  };
 
   const scheduleDays = {
     1: [
@@ -115,31 +264,10 @@ export const DncAgenda = () => {
     ],
   };
 
-  const dayMeta = {
-    1: {
-      number: '01',
-      name: 'Inauguration Day',
-      date: 'Saturday, January 2, 2027',
-      badge: 'Day 1 · Inauguration',
-      tag: 'Inauguration & Keynotes',
-      bgColor: '#EDE9FE',
-      accentColor: '#512BD4',
-      desc: 'Ceremonial grand opening, dignitary addresses, keynote unveils, and community ecosystem kickoff.',
-    },
-    2: {
-      number: '02',
-      name: 'Main Conference Day',
-      date: 'Sunday, January 3, 2027',
-      badge: 'Day 2 · Conference',
-      tag: 'Full Technical Summit',
-      bgColor: '#E0F2FE',
-      accentColor: '#00B4D8',
-      desc: 'Deep-dive technical sessions, architecture keynotes, partner tracks, delegate buffet lunch, and grand closing ceremony.',
-    },
-  };
-
-  const currentItems = scheduleDays[activeDay];
-  const currentMeta = dayMeta[activeDay];
+  const dayTabs = [
+    { day: 1, label: 'Day 1', subtitle: 'Inauguration Day' },
+    { day: 2, label: 'Day 2', subtitle: 'Conference Day' },
+  ];
 
   return (
     <section className="section band--paper2" id="schedule" style={{ scrollMarginTop: '80px' }}>
@@ -158,119 +286,113 @@ export const DncAgenda = () => {
             <strong>Day 1 is Inauguration Day</strong> with ceremonial grand openings, dignitary addresses, and keynote kickoff. <strong>Day 2 is Conference Day</strong> packed with deep-dive technical sessions across Generative AI, GitHub Copilot, Azure Cloud, and Modern .NET.
           </p>
         </div>
+      </div>
 
-        {/* Day 1 to 2 Switch Control */}
-        <div className="mb-5 flex flex-wrap items-center gap-3">
-          <div className="inline-flex p-1.5 bg-white border-[2.5px] border-black rounded-2xl shadow-[4px_4px_0px_#120838] select-none">
-            <button
-              type="button"
-              onClick={() => setActiveDay(1)}
-              className={`px-3.5 sm:px-6 py-2 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-2 ${
-                activeDay === 1
-                  ? 'bg-[#512BD4] text-white shadow-[2px_2px_0px_#120838]'
-                  : 'bg-transparent text-stone-700 hover:text-black'
-              }`}
-            >
-              <span>Day 1</span>
-              <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${activeDay === 1 ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-600'}`}>
-                Inauguration Day
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveDay(2)}
-              className={`px-3.5 sm:px-6 py-2 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-2 ${
-                activeDay === 2
-                  ? 'bg-[#512BD4] text-white shadow-[2px_2px_0px_#120838]'
-                  : 'bg-transparent text-stone-700 hover:text-black'
-              }`}
-            >
-              <span>Day 2</span>
-              <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${activeDay === 2 ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-600'}`}>
-                Conference Day
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {/* Active Day Banner */}
-        <div
-          className="mb-6 p-4 sm:p-5 rounded-2xl border-[2.5px] border-black shadow-[4px_4px_0px_#120838] flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all"
-          style={{ background: currentMeta.bgColor }}
-        >
-          <div className="flex items-center gap-3.5">
+      <div ref={trackRef} className="agenda-scroll-track">
+        <div ref={pinRef} className="wrap agenda-pin-wrap">
+          {/* Day 1 to 2 Switch Control */}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div
-              className="w-12 h-12 rounded-xl border-2 border-black flex flex-col items-center justify-center shrink-0 shadow-[2px_2px_0px_#000]"
-              style={{ background: currentMeta.accentColor, color: activeDay === 1 ? '#FFFFFF' : '#120838' }}
+              role="tablist"
+              aria-label="Conference schedule days"
+              className="inline-flex p-1.5 bg-white border-[2.5px] border-black rounded-2xl shadow-[4px_4px_0px_#120838] select-none"
             >
-              <span className="font-mono text-[9px] font-black leading-none">DAY</span>
-              <span className="font-mono text-lg font-black leading-none mt-0.5">{currentMeta.number}</span>
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-sans font-black text-lg sm:text-xl text-[#120838] uppercase tracking-tight">
-                  Day {activeDay} · {currentMeta.name}
-                </h3>
-                <span className="font-mono text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-black shadow-[1px_1px_0px_#000] text-stone-800">
-                  {currentMeta.date}
-                </span>
-              </div>
-              <p className="font-sans text-xs sm:text-sm text-stone-700 mt-1 leading-snug max-w-2xl">
-                {currentMeta.desc}
-              </p>
-            </div>
-          </div>
-
-          <div className="sm:self-center shrink-0">
-            <span
-              className="inline-block font-mono text-xs font-black uppercase px-3 py-1.5 rounded-xl border-2 border-black shadow-[2px_2px_0px_#000]"
-              style={{ background: currentMeta.accentColor, color: activeDay === 1 ? '#FFFFFF' : '#120838' }}
-            >
-              {currentMeta.tag}
-            </span>
-          </div>
-        </div>
-
-        {/* Timeline Board */}
-        <div className="timeline-board">
-          {currentItems.map((item, idx) => (
-            <div key={idx} className="timeline-row">
-              {/* Left Column: Time */}
-              <div className={`timeline-time ${!item.isConfirmed ? 'is-placeholder' : ''}`}>
-                {item.time}
-              </div>
-
-              {/* Middle Column: Details or Skeleton Bar */}
-              <div className="timeline-content">
-                {item.isConfirmed ? (
-                  <div>
-                    <h3 className="timeline-title">{item.title}</h3>
-                    <p className="timeline-desc">{item.desc}</p>
-                  </div>
-                ) : (
-                  <div className="py-2">
+              {dayTabs.map(({ day, label, subtitle }) => {
+                const isSelected = activeDay === day;
+                return (
+                  <button
+                    key={day}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => handleDaySelect(day)}
+                    className={`px-3.5 sm:px-6 py-1.5 sm:py-2 rounded-xl font-mono text-xs sm:text-sm font-black transition-all duration-300 ease-out cursor-pointer flex items-center gap-2 ${
+                      isSelected
+                        ? 'bg-[#512BD4] text-white shadow-[2px_2px_0px_#120838]'
+                        : 'bg-transparent text-stone-700 hover:text-black'
+                    }`}
+                  >
+                    <span>{label}</span>
                     <span
-                      className="timeline-bar"
-                      style={{ width: item.barWidth }}
-                    />
-                  </div>
-                )}
-              </div>
+                      className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded transition-colors duration-300 ease-out ${
+                        isSelected ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-600'
+                      }`}
+                    >
+                      {subtitle}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-              {/* Right Column: Pill Badge */}
-              <div className="timeline-badge">
-                {item.isConfirmed ? (
-                  <span className="timeline-badge--confirmed">
-                    CONFIRMED
-                  </span>
-                ) : (
-                  <span className="timeline-badge--aging">
-                    TBA
-                  </span>
-                )}
+          {/* Fixed-position, fixed-height timeline stage with smooth cross-fade */}
+          <div className="timeline-stage">
+            <TimelineCurlyBrace side="left" isActive={activeDay === 1} />
+
+            <div ref={boardRef} className="timeline-board">
+              <div className="timeline-panels">
+                {[1, 2].map((day) => {
+                  const isActive = activeDay === day;
+                  const stateClass = isActive
+                    ? 'is-active'
+                    : day === 1
+                      ? 'is-hidden-left'
+                      : 'is-hidden-right';
+
+                  return (
+                    <div
+                      key={day}
+                      role="tabpanel"
+                      aria-hidden={!isActive}
+                      className={`timeline-panel ${stateClass}`}
+                    >
+                      {scheduleDays[day].map((item, idx) => (
+                        <div key={idx} className="timeline-row">
+                          {/* Left Column: Time */}
+                          <div className={`timeline-time ${!item.isConfirmed ? 'is-placeholder' : ''}`}>
+                            {item.time}
+                          </div>
+
+                          {/* Middle Column: Details or Skeleton Bar */}
+                          <div className="timeline-content">
+                            {item.isConfirmed ? (
+                              <div>
+                                <h3 className="timeline-title">{item.title}</h3>
+                                <p className="timeline-desc">{item.desc}</p>
+                              </div>
+                            ) : (
+                              <div className="py-2">
+                                <span
+                                  className="timeline-bar"
+                                  style={{ width: item.barWidth }}
+                                />
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Right Column: Pill Badge */}
+                          <div className="timeline-badge">
+                            {item.isConfirmed ? (
+                              <span className="timeline-badge--confirmed">
+                                CONFIRMED
+                              </span>
+                            ) : (
+                              <span className="timeline-badge--aging">
+                                TBA
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })}
               </div>
             </div>
-          ))}
+
+            <TimelineCurlyBrace side="right" isActive={activeDay === 2} />
+          </div>
         </div>
       </div>
     </section>
