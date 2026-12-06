@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import '../DncBrutal/DncBrutalStyles.css';
 import DncWarliSprites from '../DncBrutal/DncWarliSprites.jsx';
+import DncTickets from '../DncBrutal/DncTickets.jsx';
 import DncFooter from '../DncBrutal/DncFooter.jsx';
+import KonfhubCheckoutModal from '../DncBrutal/KonfhubCheckoutModal.jsx';
 import {
   ArrowLeft,
   ArrowRight,
@@ -202,16 +204,45 @@ const VERIFICATION_ITEMS = [
 
 export const OpenSourceChallengePage = ({ onBack }) => {
   const [checkedItems, setCheckedItems] = useState({});
+  const [selectedTicket, setSelectedTicket] = useState(null);
 
   useEffect(() => {
     const originalTitle = document.title;
     document.title = 'Open Source Challenge Guidelines (STACK TRACE) | .NET Conf 2026 Amravati';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (window.location.hash === '#challenge-register') {
+      setTimeout(() => {
+        const el = document.getElementById('challenge-register');
+        if (el) {
+          const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo({
+            top: Math.max(0, elementPosition - 90),
+            behavior: 'smooth',
+          });
+        }
+      }, 150);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     return () => {
       document.title = originalTitle;
     };
   }, []);
+
+  useEffect(() => {
+    if (!selectedTicket) return;
+    const orig = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedTicket(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = orig;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedTicket]);
 
   const handleGoBack = () => {
     if (onBack) {
@@ -277,11 +308,20 @@ export const OpenSourceChallengePage = ({ onBack }) => {
             <a
               href="/open-source-challenge-guidelines.pdf"
               download="NET-Conf-Amravati-Open-Source-Challenge-Guidelines.pdf"
-              className="btn btn--primary btn--sm cursor-pointer inline-flex items-center gap-1.5"
+              className="btn btn--ghost btn--sm cursor-pointer inline-flex items-center gap-1.5"
               title="Download Official Guidelines PDF"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download PDF</span>
+            </a>
+
+            <a
+              href="#challenge-register"
+              onClick={(e) => handleScrollToId(e, 'challenge-register')}
+              className="btn btn--primary btn--sm cursor-pointer inline-flex items-center gap-1.5"
+            >
+              <span>Register Now</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
@@ -400,6 +440,13 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                     >
                       7. Evidence Verification &amp; Rules
                     </a>
+                    <a
+                      href="#challenge-register"
+                      onClick={(e) => handleScrollToId(e, 'challenge-register')}
+                      className="block p-2 rounded bg-[#EDE9FE] hover:bg-[#512BD4] text-[#512BD4] hover:text-white transition-colors border border-black/20"
+                    >
+                      8. Register Now (KonfHub)
+                    </a>
                   </nav>
                 </div>
 
@@ -417,10 +464,19 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                     any conference ticket &mdash; individual participation only, ₹0 extra fee.
                   </p>
                   <a
-                    href="/open-source-challenge-guidelines.pdf"
-                    download="NET-Conf-Amravati-Open-Source-Challenge-Guidelines.pdf"
+                    href="#challenge-register"
+                    onClick={(e) => handleScrollToId(e, 'challenge-register')}
                     className="btn btn--primary btn--sm w-full text-center mb-2"
                     style={{ justifyContent: 'center' }}
+                  >
+                    <span>Register Now</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href="/open-source-challenge-guidelines.pdf"
+                    download="NET-Conf-Amravati-Open-Source-Challenge-Guidelines.pdf"
+                    className="btn btn--ghost btn--sm w-full text-center mb-2"
+                    style={{ justifyContent: 'center', background: '#FFFFFF' }}
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download Official PDF</span>
@@ -495,6 +551,13 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                       className="px-2 py-1 bg-stone-100 hover:bg-[#512BD4] hover:text-white rounded border border-black/30"
                     >
                       7. Verification
+                    </a>
+                    <a
+                      href="#challenge-register"
+                      onClick={(e) => handleScrollToId(e, 'challenge-register')}
+                      className="px-2 py-1 bg-[#512BD4] text-white rounded border border-black"
+                    >
+                      Register Now
                     </a>
                   </div>
                 </div>
@@ -918,15 +981,11 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                     </div>
 
                     <a
-                      href="/tickets"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        if (onBack) onBack();
-                        setTimeout(() => scrollToSection('/tickets', true), 120);
-                      }}
+                      href="#challenge-register"
+                      onClick={(e) => handleScrollToId(e, 'challenge-register')}
                       className="btn btn--gold btn--sm"
                     >
-                      <span>Get Ticket to Participate</span>
+                      <span>Register Now</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
@@ -935,9 +994,33 @@ export const OpenSourceChallengePage = ({ onBack }) => {
             </div>
           </div>
         </section>
+
+        {/* 3. KONFHUB REGISTRATION SECTION */}
+        <DncTickets
+          sectionId="challenge-register"
+          bandClass="band--purple"
+          hideSoldOut={true}
+          eyebrowText="KonfHub Registration · Individual Challenge Entry Included"
+          headingNode={
+            <>
+              Register Now.
+              <br />
+              Join the Challenge.
+            </>
+          }
+          ledeText="Book your .NET Conf 2026 Amravati delegate pass via KonfHub below. Anyone who buys a ticket is eligible for the individual Open Source Challenge with no extra fee."
+          onOpenCheckout={(tier) => setSelectedTicket(tier)}
+        />
       </main>
 
       <DncFooter />
+
+      <KonfhubCheckoutModal
+        isOpen={Boolean(selectedTicket)}
+        onClose={() => setSelectedTicket(null)}
+        selectedTicketId={selectedTicket?.id || null}
+        selectedTicket={selectedTicket}
+      />
     </div>
   );
 };

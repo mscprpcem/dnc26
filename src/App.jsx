@@ -56,10 +56,16 @@ const resolveViewFromLocation = (loc) => {
     return 'champions';
   }
   if (
+    search.includes('view=oss') ||
+    search.includes('view=opensource') ||
     search.includes('view=open-source-challenge') ||
     search.includes('view=stack-trace') ||
     search.includes('view=challenge') ||
     hash.includes('open-source-challenge') ||
+    hash.includes('opensource') ||
+    path === '/oss' ||
+    path === '/opensource' ||
+    path === '/open-source' ||
     path === '/open-source-challenge' ||
     path === '/stack-trace' ||
     path === '/challenge' ||

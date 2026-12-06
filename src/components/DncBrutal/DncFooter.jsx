@@ -86,7 +86,7 @@ export const DncFooter = () => {
               <a href="/sponsors" onClick={(e) => handleScrollTo(e, '/sponsors')}>Sponsors &amp; Partners</a>
               <a href="/sponsorship" onClick={(e) => handlePageNavigation(e, '/sponsorship')}>Sponsorship Prospectus</a>
               <a href="/champions" onClick={(e) => handlePageNavigation(e, '/champions')}>Champions Referral Contest</a>
-              <a href="/open-source-challenge" onClick={(e) => handlePageNavigation(e, '/open-source-challenge')}>Open Source Challenge (STACK TRACE)</a>
+              <a href="/oss" onClick={(e) => handlePageNavigation(e, '/oss')}>Open Source Challenge (STACK TRACE)</a>
               <a href="/press-kit.pdf" target="_blank" rel="noopener noreferrer">Official Press Kit (PDF)</a>
               <a href="https://sessionize.com/dnc26/" target="_blank" rel="noopener noreferrer">Call for Speakers (Sessionize)</a>
             </div>

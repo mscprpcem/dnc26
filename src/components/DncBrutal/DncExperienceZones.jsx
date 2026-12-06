@@ -61,7 +61,7 @@ const experienceZones = [
     description:
       'Individual Open Source Challenge (IBM Bob + Databricks · MIT). Included with any ticket at no extra fee — ₹12,000 pool.',
     ctaLabel: 'Challenge Guidelines',
-    ctaHref: '/open-source-challenge',
+    ctaHref: '/oss',
   },
 ];
 
@@ -87,7 +87,7 @@ export const DncExperienceZones = () => {
       e.preventDefault();
       e.stopPropagation();
     }
-    scrollToSection('/open-source-challenge', true);
+    scrollToSection('/oss', true);
   };
 
   return (
@@ -224,21 +224,31 @@ export const DncExperienceZones = () => {
 
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <a
-                href="/open-source-challenge"
-                onClick={handleOpenGuidelines}
+                href="/tickets"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection('/tickets', true);
+                }}
                 className="btn btn--primary btn--sm inline-flex items-center gap-1.5"
               >
-                <FileCheck2 className="w-4 h-4" />
-                <span>Read Challenge Guidelines</span>
+                <span>Register Now</span>
                 <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="/oss"
+                onClick={handleOpenGuidelines}
+                className="btn btn--gold btn--sm inline-flex items-center gap-1.5"
+              >
+                <FileCheck2 className="w-4 h-4" />
+                <span>Challenge Guidelines</span>
               </a>
               <a
                 href="/open-source-challenge-guidelines.pdf"
                 download="NET-Conf-Amravati-Open-Source-Challenge-Guidelines.pdf"
-                className="btn btn--gold btn--sm inline-flex items-center gap-1.5"
+                className="btn btn--ghost btn--sm inline-flex items-center gap-1.5"
               >
                 <Download className="w-4 h-4" />
-                <span>Guidelines PDF</span>
+                <span>PDF</span>
               </a>
             </div>
           </div>
