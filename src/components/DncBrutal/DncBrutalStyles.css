@@ -4519,3 +4519,193 @@ body:has(.modal-container-wrapper) button[aria-label="Scroll to top"] {
     font-size: 0.76rem !important;
   }
 }
+
+/* ============================================================
+   OPEN SOURCE CHALLENGE (/oss) & STACK TRACE MEDIA QUERIES
+   ============================================================ */
+.oss-page .btn {
+  white-space: nowrap;
+}
+
+.oss-back-short {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .oss-page .oss-container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .oss-card {
+    padding: 1.35rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .oss-page .section {
+    padding-block: 2.25rem;
+  }
+
+  .oss-hero {
+    padding-top: 1.85rem !important;
+    padding-bottom: 1.65rem !important;
+  }
+
+  .oss-guidelines-section {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.75rem !important;
+  }
+
+  .oss-req-col {
+    width: 9.5rem !important;
+  }
+
+  .stack-trace-spotlight {
+    padding: 1.35rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .oss-topbar {
+    padding: 0.55rem 0.75rem !important;
+  }
+
+  .oss-page .oss-container {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .oss-topbar .btn--sm {
+    min-height: 36px !important;
+    padding: 0.4rem 0.75rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  .oss-hero-chips {
+    gap: 0.45rem;
+  }
+
+  .oss-hero-chips span {
+    font-size: 0.72rem;
+    padding: 0.35rem 0.6rem;
+  }
+
+  .oss-card {
+    padding: 1.1rem 0.95rem !important;
+    border-radius: 14px !important;
+    box-shadow: 4px 4px 0px #120838 !important;
+  }
+
+  .oss-req-col {
+    width: 34% !important;
+    min-width: 104px;
+  }
+
+  .oss-req-table th,
+  .oss-req-table td,
+  .oss-judge-table th,
+  .oss-judge-table td {
+    padding: 0.6rem 0.65rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .oss-prize-row {
+    padding: 0.75rem !important;
+  }
+
+  .oss-prize-amount {
+    font-size: 1.05rem !important;
+  }
+
+  .oss-footer-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .oss-footer-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .oss-footer-actions .btn {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .oss-footer-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .stack-trace-spotlight {
+    padding: 1.15rem 1rem !important;
+    border-radius: 14px !important;
+    box-shadow: 4px 4px 0px #D97706 !important;
+  }
+
+  .stack-trace-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.6rem !important;
+  }
+
+  .stack-trace-actions .stack-trace-cta-primary {
+    grid-column: 1 / -1;
+    min-height: 44px;
+  }
+
+  .stack-trace-actions .btn {
+    width: 100%;
+    min-height: 40px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .oss-topbar {
+    padding: 0.5rem 0.6rem !important;
+  }
+
+  .oss-back-full {
+    display: none;
+  }
+
+  .oss-back-short {
+    display: inline;
+  }
+
+  .oss-topbar-actions {
+    gap: 0.35rem !important;
+  }
+
+  .oss-topbar .btn--sm {
+    min-height: 34px !important;
+    padding: 0.35rem 0.65rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  .oss-card {
+    padding: 0.95rem 0.85rem !important;
+  }
+
+  .oss-req-table th,
+  .oss-req-table td,
+  .oss-judge-table th,
+  .oss-judge-table td {
+    padding: 0.52rem 0.55rem !important;
+    font-size: 0.74rem !important;
+  }
+
+  .oss-databricks-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .stack-trace-actions .btn {
+    font-size: 0.78rem !important;
+    padding: 0.45rem 0.65rem !important;
+  }
+}

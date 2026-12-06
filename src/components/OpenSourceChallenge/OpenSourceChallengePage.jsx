@@ -135,30 +135,31 @@ export const OpenSourceChallengePage = ({ onBack }) => {
   };
 
   return (
-    <div className="dnc-fest-canvas min-h-screen text-[#120838] font-sans selection:bg-[#512BD4] selection:text-white">
+    <div className="dnc-fest-canvas oss-page min-h-screen text-[#120838] font-sans selection:bg-[#512BD4] selection:text-white">
       <div className="grain-overlay" aria-hidden="true"></div>
       <DncWarliSprites />
 
       {/* Top Sticky Bar */}
-      <div className="sticky top-0 z-50 bg-[#FAF8F5]/90 backdrop-blur-md border-b-2 border-black/10 px-4 sm:px-6 lg:px-10 py-3">
-        <div className="w-full max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div className="oss-topbar sticky top-0 z-50 bg-[#FAF8F5]/90 backdrop-blur-md border-b-2 border-black/10 px-4 sm:px-6 lg:px-10 py-3">
+        <div className="oss-container w-full max-w-[1200px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
           <button
             type="button"
             onClick={handleGoBack}
-            className="btn btn--gold btn--sm cursor-pointer inline-flex items-center gap-2"
+            className="btn btn--gold btn--sm oss-btn-back cursor-pointer inline-flex items-center gap-1.5 sm:gap-2"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to .NET Conf 2026</span>
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <span className="oss-back-full">Back to .NET Conf 2026</span>
+            <span className="oss-back-short">Back</span>
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="oss-topbar-actions flex items-center gap-2 shrink-0">
             <a
               href="/open-source-challenge-guidelines.pdf"
               download="NET-Conf-Amravati-Open-Source-Challenge-Guidelines.pdf"
               className="btn btn--ghost btn--sm inline-flex items-center gap-1.5"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download PDF</span>
+              <Download className="w-3.5 h-3.5 shrink-0" />
+              <span>PDF</span>
             </a>
 
             <a
@@ -167,7 +168,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
               className="btn btn--primary btn--sm inline-flex items-center gap-1.5"
             >
               <span>Register Now</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </a>
           </div>
         </div>
@@ -176,10 +177,10 @@ export const OpenSourceChallengePage = ({ onBack }) => {
       <main id="main">
         {/* 1. HERO */}
         <section
-          className="section band--gradient-space"
+          className="section band--gradient-space oss-hero"
           style={{ paddingTop: 'clamp(2.25rem, 4vw, 3.25rem)', paddingBottom: '2.25rem' }}
         >
-          <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="oss-container w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
             <p className="eyebrow">STACK TRACE Zone &middot; Official Guidelines</p>
             <h1 className="h-sec" style={{ marginBottom: '0.75rem' }}>
               Open Source Challenge
@@ -194,7 +195,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
               <strong>Databricks</strong> and release it under the <strong>MIT License</strong>.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5 mt-4 font-mono text-xs">
+            <div className="oss-hero-chips flex flex-wrap items-center gap-2.5 mt-4 font-mono text-xs">
               <span className="bg-white px-3 py-1.5 rounded border border-black/30">
                 Individual Only &middot; ₹0 Extra Fee
               </span>
@@ -226,8 +227,8 @@ export const OpenSourceChallengePage = ({ onBack }) => {
         />
 
         {/* 3. BALANCED CHALLENGE GUIDELINES */}
-        <section className="section band--sun" style={{ paddingTop: '3rem', paddingBottom: '4rem' }}>
-          <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+        <section className="section band--sun oss-guidelines-section" style={{ paddingTop: '3rem', paddingBottom: '4rem' }}>
+          <div className="oss-container w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
             <div>
               <p className="eyebrow">Challenge Guidelines &amp; Verification</p>
               <h2 className="h-sec" style={{ marginBottom: 0 }}>
@@ -236,7 +237,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
             </div>
 
             {/* Section 1: Mandatory Eligibility & Requirements */}
-            <div className="bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#120838]">
+            <div className="oss-card bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#120838]">
               <h3 className="font-display font-black text-xl text-[#120838] mb-2">
                 1. Mandatory Eligibility &amp; Requirements
               </h3>
@@ -248,10 +249,10 @@ export const OpenSourceChallengePage = ({ onBack }) => {
               </p>
 
               <div className="overflow-x-auto rounded-xl border border-black/25">
-                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <table className="oss-req-table w-full text-left border-collapse text-xs sm:text-sm">
                   <thead>
                     <tr className="bg-[#120838] text-white font-mono text-[11px] uppercase tracking-wider">
-                      <th className="py-2.5 px-4 w-48">Requirement</th>
+                      <th className="oss-req-col py-2.5 px-4 w-48">Requirement</th>
                       <th className="py-2.5 px-4">Condition</th>
                     </tr>
                   </thead>
@@ -272,7 +273,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
             </div>
 
             {/* Section 2: IBM Bob, Databricks & Categories */}
-            <div className="bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#512BD4] space-y-6">
+            <div className="oss-card bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#512BD4] space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <h3 className="font-display font-black text-lg text-[#120838] mb-2">
@@ -300,7 +301,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                     Solutions must meaningfully integrate at least one Databricks technology into
                     working code (mentioning Databricks in the README alone does not qualify):
                   </p>
-                  <div className="grid grid-cols-2 gap-2 font-mono text-xs font-bold text-[#14532D]">
+                  <div className="oss-databricks-grid grid grid-cols-2 gap-2 font-mono text-xs font-bold text-[#14532D]">
                     {DATABRICKS_TECH.map((tech) => (
                       <div
                         key={tech}
@@ -335,12 +336,12 @@ export const OpenSourceChallengePage = ({ onBack }) => {
 
             {/* Section 3: Judging Criteria & Prizes */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-7 bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#120838]">
+              <div className="oss-card lg:col-span-7 bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#120838]">
                 <h3 className="font-display font-black text-lg text-[#120838] mb-3">
                   5. Judging Criteria (100 Points + Pass/Fail Gate)
                 </h3>
                 <div className="overflow-x-auto rounded-xl border border-black/20">
-                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <table className="oss-judge-table w-full text-left border-collapse text-xs sm:text-sm">
                     <thead>
                       <tr className="bg-[#512BD4] text-white font-mono text-[11px] uppercase">
                         <th className="py-2.5 px-4">Evaluation</th>
@@ -367,7 +368,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#D97706] flex flex-col justify-between">
+              <div className="oss-card lg:col-span-5 bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#D97706] flex flex-col justify-between">
                 <div>
                   <h3 className="font-display font-black text-lg text-[#120838] mb-3">
                     6. Prize Distribution (₹12,000 Total)
@@ -376,20 +377,20 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                     {PRIZE_TIERS.map(([tier, amount, breakdown]) => (
                       <div
                         key={tier}
-                        className="p-3 rounded-xl bg-[#FFFDF5] border border-black/20 flex items-center justify-between gap-3"
+                        className="oss-prize-row p-3 rounded-xl bg-[#FFFDF5] border border-black/20 flex items-center justify-between gap-3"
                       >
                         <div>
                           <div className="font-bold text-sm text-[#120838]">{tier}</div>
                           <div className="text-xs text-stone-600">{breakdown}</div>
                         </div>
-                        <div className="font-mono font-black text-lg text-[#D97706] shrink-0">
+                        <div className="oss-prize-amount font-mono font-black text-lg text-[#D97706] shrink-0">
                           {amount}
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
-                <div className="mt-4 pt-3 border-t border-black/10 flex items-center justify-between font-mono text-xs font-bold text-[#120838]">
+                <div className="mt-4 pt-3 border-t border-black/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold text-[#120838]">
                   <span>TOTAL PRIZE POOL</span>
                   <span className="text-[#512BD4]">₹12,000 (Individual Winners)</span>
                 </div>
@@ -397,7 +398,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
             </div>
 
             {/* Section 4: Evidence-Based Verification */}
-            <div className="bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#512BD4]">
+            <div className="oss-card bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#512BD4]">
               <h3 className="font-display font-black text-lg text-[#120838] mb-2">
                 7. Required Submission &amp; Evidence Verification
               </h3>
@@ -405,7 +406,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                 Every submission must include all six verification documents below:
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5 text-xs sm:text-sm text-[#120838]">
+              <div className="oss-evidence-grid grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5 text-xs sm:text-sm text-[#120838]">
                 {SUBMISSION_EVIDENCE.map((item, idx) => (
                   <div
                     key={item}
@@ -419,8 +420,8 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                 ))}
               </div>
 
-              <div className="pt-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2.5">
+              <div className="oss-footer-bar pt-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-3">
+                <div className="oss-footer-actions flex flex-wrap items-center gap-2.5">
                   <a
                     href="/open-source-challenge-guidelines.pdf"
                     download="NET-Conf-Amravati-Open-Source-Challenge-Guidelines.pdf"
@@ -439,7 +440,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                   </a>
                 </div>
 
-                <div className="flex items-center gap-4 text-xs font-mono">
+                <div className="oss-footer-links flex flex-wrap items-center gap-4 text-xs font-mono">
                   <a
                     href="/code-of-conduct"
                     onClick={(e) => handleNavigateRoute(e, '/code-of-conduct')}

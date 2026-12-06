@@ -193,7 +193,7 @@ export const DncExperienceZones = () => {
         {/* STACK TRACE Zone Spotlight: Official Open Source Challenge & Guidelines */}
         <div
           id="stack-trace"
-          className="mt-8 bg-white border-[2.5px] border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[6px_6px_0px_#D97706]"
+          className="stack-trace-spotlight mt-8 bg-white border-[2.5px] border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[6px_6px_0px_#D97706]"
         >
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
             <div className="space-y-2 max-w-3xl">
@@ -214,14 +214,14 @@ export const DncExperienceZones = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="stack-trace-actions flex flex-wrap items-center gap-2.5 shrink-0">
               <a
                 href="/tickets"
                 onClick={(e) => {
                   e.preventDefault();
                   scrollToSection('/tickets', true);
                 }}
-                className="btn btn--primary btn--sm inline-flex items-center gap-1.5"
+                className="btn btn--primary btn--sm stack-trace-cta-primary inline-flex items-center gap-1.5"
               >
                 <span>Register Now</span>
                 <ArrowRight className="w-3.5 h-3.5" />
