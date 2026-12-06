@@ -17,7 +17,6 @@ import {
   FolderGit2,
   Layers,
   MapPin,
-  Printer,
   Scale,
   ShieldAlert,
   Terminal,
@@ -214,10 +213,6 @@ export const OpenSourceChallengePage = ({ onBack }) => {
     };
   }, []);
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   const handleGoBack = () => {
     if (onBack) {
       onBack();
@@ -288,20 +283,6 @@ export const OpenSourceChallengePage = ({ onBack }) => {
               <Download className="w-3.5 h-3.5" />
               <span>Download PDF</span>
             </a>
-
-            <button
-              type="button"
-              onClick={handlePrint}
-              className="btn btn--ghost btn--sm cursor-pointer hidden sm:inline-flex items-center gap-1.5"
-              title="Print Challenge Guidelines"
-            >
-              <Printer className="w-3.5 h-3.5" />
-              <span>Print Guidelines</span>
-            </button>
-
-            <div className="bg-[#FEF3C7] text-[#B45309] border border-black/30 px-3 py-1 rounded font-mono font-bold text-xs shadow-[1px_1px_0px_#120838]">
-              STACK TRACE · v2026.1
-            </div>
           </div>
         </div>
       </div>
