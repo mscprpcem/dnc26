@@ -20,7 +20,21 @@ export const DncSpeakerWall = () => {
         "I’m also an OpenAI Codex Ambassador and AWS Community Builder. Outside engineering, I play the violin, trek, and tinker with drones.",
       ],
     },
-    { id: 2, no: '02', isConfirmed: false, color: '#00B4D8', gradient: 'linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%)' },
+    {
+      id: 2,
+      no: '02',
+      isConfirmed: true,
+      name: 'Monali Nayak',
+      role: 'Senior Platform Engineer - AI',
+      separator: ' @ ',
+      company: 'Elastic | Docker Captain',
+      companyColor: '#0B6CFF',
+      image: '/speakers/monali-nayak.jpg',
+      bio: [
+        'Monali Nayak is a Senior AI Platform Engineer at Elastic and a Docker Captain. Building at the intersection of Platform and AI with 6+ years of experience in scaling resilient systems, she specializes in enterprise GenAI workloads, leading cloud re-architecture on GKE, and driving the adoption of LLM Gateways and MCP servers.',
+        'A former researcher and Smart India Hackathon evaluator, Monali has a track record of delivering measurable impact across investment banks and research institutes. As an active tech speaker, she is dedicated to breaking down complex DevOps, SRE, and AI Infrastructure concepts into clear, actionable insights.',
+      ],
+    },
     { id: 3, no: '03', isConfirmed: false, color: '#E0199E', gradient: 'linear-gradient(180deg, #FCE7F3 0%, #FBCFE8 100%)' },
     { id: 4, no: '04', isConfirmed: false, color: '#D97706', gradient: 'linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%)' },
     { id: 5, no: '05', isConfirmed: false, color: '#0284C7', gradient: 'linear-gradient(180deg, #CFFAFE 0%, #A5F3FC 100%)' },
@@ -128,7 +142,8 @@ export const DncSpeakerWall = () => {
                       {speaker.name}
                     </h3>
                     <p className="font-sans font-bold text-xs text-stone-700 mt-1.5 leading-snug">
-                      {speaker.role},{' '}
+                      {speaker.role}
+                      {speaker.separator ?? ', '}
                       <span style={{ color: speaker.companyColor || '#635BFF' }} className="font-black">
                         {speaker.company}
                       </span>
@@ -194,7 +209,8 @@ export const DncSpeakerWall = () => {
                 </h3>
 
                 <p className="font-sans font-bold text-xs sm:text-sm text-stone-700 mt-1 leading-snug">
-                  {selectedSpeaker.role},{' '}
+                  {selectedSpeaker.role}
+                  {selectedSpeaker.separator ?? ', '}
                   <span style={{ color: selectedSpeaker.companyColor || '#635BFF' }} className="font-black">
                     {selectedSpeaker.company}
                   </span>
