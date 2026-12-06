@@ -7,7 +7,7 @@
       "/logos/*",
       "/mascot/*",
       "/past-edition/*",
-      "/*.{png,jpg,jpeg,gif,svg,ico,webp,ics,html,json,txt,webmanifest,xml}"
+      "/*.{png,jpg,jpeg,gif,svg,ico,webp,ics,pdf,html,json,txt,webmanifest,xml}"
     ]
   },
   "globalHeaders": {

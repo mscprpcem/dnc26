@@ -30,6 +30,11 @@ const PATH_TO_ID = {
   '/tracks': 'themes',
   '/zones': 'zones',
   '/experience': 'zones',
+  '/stack-trace': 'open-source-challenge',
+  '/open-source-challenge': 'open-source-challenge',
+  '/challenge': 'open-source-challenge',
+  '/challenge-guidelines': 'open-source-challenge',
+  '/oss-challenge': 'open-source-challenge',
   '/expect': 'expect',
   '/highlights': 'past',
   '/past': 'past',
@@ -102,6 +107,11 @@ const ID_TO_PATH = {
   'sponshirp': '/sponsorship',
   'champions-page': '/champions',
   'champions': '/champions',
+  'open-source-challenge': '/open-source-challenge',
+  'stack-trace': '/open-source-challenge',
+  'challenge': '/open-source-challenge',
+  'challenge-guidelines': '/open-source-challenge',
+  'oss-challenge': '/open-source-challenge',
 };
 
 export const normalizePath = (p) => {
@@ -148,6 +158,11 @@ export const scrollToSection = (target, updateHistory = true) => {
     'sponshirp': '/sponsorship',
     'champions-page': '/champions',
     'champions': '/champions',
+    'open-source-challenge': '/open-source-challenge',
+    'stack-trace': '/open-source-challenge',
+    'challenge': '/open-source-challenge',
+    'challenge-guidelines': '/open-source-challenge',
+    'oss-challenge': '/open-source-challenge',
   };
 
   const standaloneTarget =

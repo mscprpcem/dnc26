@@ -18,7 +18,11 @@ export const DncFAQ = () => {
     },
     {
       q: "What is included with my delegate pass?",
-      a: 'Every delegate pass includes access to all technical sessions, keynotes, interactive code labs, catered lunch with morning/evening high tea, the official .NET Bot swag kit, and a verified certificate of participation.',
+      a: 'Every delegate pass includes access to all technical sessions, keynotes, interactive code labs, catered lunch with morning/evening high tea, the official .NET Bot swag kit, a verified certificate of participation, and free individual entry into the STACK TRACE Open Source Challenge (₹12,000 prize pool).',
+    },
+    {
+      q: 'Who can join the Open Source Challenge and is there any extra fee?',
+      a: 'Participation is strictly individual, and anyone who buys a .NET Conf 2026 Amravati ticket (Regular or VIP) is automatically eligible with zero extra fee. Projects must use IBM Bob throughout development, meaningfully integrate at least one Databricks technology, and be hosted on a public MIT-licensed GitHub repository.',
     },
     {
       q: 'What delegate passes are available and is there a student rate?',

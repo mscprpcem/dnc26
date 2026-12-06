@@ -2606,7 +2606,7 @@ body:has(.modal-container-wrapper) button[aria-label="Scroll to top"] {
 
 .zone-flip {
   perspective: 1000px;
-  height: 290px;
+  height: 305px;
   cursor: pointer;
   outline: none;
   background: transparent;
@@ -2668,7 +2668,7 @@ body:has(.modal-container-wrapper) button[aria-label="Scroll to top"] {
     gap: 1.25rem;
   }
   .zone-flip {
-    height: 280px;
+    height: 295px;
   }
 }
 
@@ -2678,7 +2678,7 @@ body:has(.modal-container-wrapper) button[aria-label="Scroll to top"] {
     gap: 1rem;
   }
   .zone-flip {
-    height: 250px;
+    height: 275px;
   }
 }
 

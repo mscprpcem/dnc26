@@ -37,6 +37,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dnc.mscprpcem.tech/open-source-challenge</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dnc.mscprpcem.tech/code-of-conduct</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>

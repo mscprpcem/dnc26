@@ -33,6 +33,7 @@ export const DncNavbar = ({ onOpenRegister }) => {
     { label: 'Tickets', href: '/tickets' },
     { label: 'Badge', href: '/badge' },
     { label: 'Sponsors', href: '/sponsors' },
+    { label: 'Challenge', href: '/open-source-challenge' },
   ];
 
   const handleLinkClick = (e, href) => {
@@ -60,7 +61,10 @@ export const DncNavbar = ({ onOpenRegister }) => {
       path.includes('badge-studio') ||
       path.includes('champions') ||
       path.includes('referral') ||
-      path.includes('leaderboard');
+      path.includes('leaderboard') ||
+      path.includes('open-source-challenge') ||
+      path.includes('stack-trace') ||
+      path.includes('challenge');
 
     if (isStandaloneSubpage) {
       window.history.pushState({}, '', href);

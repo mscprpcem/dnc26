@@ -8,6 +8,7 @@ const SchedulePage = lazy(() => import('./components/Schedule/SchedulePage.jsx')
 const SponsorshipPage = lazy(() => import('./components/Sponsorship/SponsorshipPage.jsx'));
 const AttendeeBadgePage = lazy(() => import('./components/AttendeeBadge/AttendeeBadgePage.jsx'));
 const ChampionsPage = lazy(() => import('./components/Champions/ChampionsPage.jsx'));
+const OpenSourceChallengePage = lazy(() => import('./components/OpenSourceChallenge/OpenSourceChallengePage.jsx'));
 const NotFoundPage = lazy(() => import('./components/NotFound/NotFoundPage.jsx'));
 
 const SubpageLoader = () => (
@@ -53,6 +54,19 @@ const resolveViewFromLocation = (loc) => {
     path === '/leaderboard'
   ) {
     return 'champions';
+  }
+  if (
+    search.includes('view=open-source-challenge') ||
+    search.includes('view=stack-trace') ||
+    search.includes('view=challenge') ||
+    hash.includes('open-source-challenge') ||
+    path === '/open-source-challenge' ||
+    path === '/stack-trace' ||
+    path === '/challenge' ||
+    path === '/challenge-guidelines' ||
+    path === '/oss-challenge'
+  ) {
+    return 'open-source-challenge';
   }
   return 'dnc-brutal';
 };
@@ -156,6 +170,15 @@ export const App = () => {
     return (
       <Suspense fallback={<SubpageLoader />}>
         <ChampionsPage onBack={switchToDncBrutal} />
+      </Suspense>
+    );
+  }
+
+  // 2.4 Open Source Challenge Guidelines Page (STACK TRACE Zone)
+  if (currentView === 'open-source-challenge') {
+    return (
+      <Suspense fallback={<SubpageLoader />}>
+        <OpenSourceChallengePage onBack={switchToDncBrutal} />
       </Suspense>
     );
   }
