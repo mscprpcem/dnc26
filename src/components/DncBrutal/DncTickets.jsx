@@ -278,7 +278,7 @@ export const DncTickets = ({
               <span>Group Delegation</span>
             </span>
             <p>
-              Bringing 10 or more student developers from your college or team? Contact us directly for bulk institutional discount passes and bus transit support.
+              Bringing 10 or more student developers from your college or team? Contact us directly for bulk institutional discount passes.
             </p>
           </div>
           <a

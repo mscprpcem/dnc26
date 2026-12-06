@@ -65,13 +65,6 @@ const experienceZones = [
   },
 ];
 
-const CHALLENGE_HIGHLIGHTS = [
-  { label: 'Format & Eligibility', value: 'Individual Only · Any Ticket Holder' },
-  { label: 'Challenge Entry Fee', value: '₹0 Extra (Included with Ticket)' },
-  { label: 'Mandatory Tech Stack', value: 'IBM Bob + Databricks (Pass/Fail)' },
-  { label: 'License & Prize Pool', value: 'MIT License · ₹12,000 Pool' },
-];
-
 export const DncExperienceZones = () => {
   const [flippedCards, setFlippedCards] = useState({});
 
@@ -213,12 +206,11 @@ export const DncExperienceZones = () => {
               </h3>
 
               <p className="font-sans text-xs sm:text-sm text-stone-700 leading-relaxed">
-                Strictly <strong className="text-[#120838]">individual participation</strong>{' '}
-                &mdash; <strong className="text-[#120838]">anyone who buys a conference ticket is eligible with no extra fee</strong>.
-                Build any useful open-source project across 7 categories using{' '}
-                <strong className="text-[#120838]">IBM Bob</strong> and at least one{' '}
-                <strong className="text-[#120838]">Databricks</strong> technology under the{' '}
-                <strong className="text-[#120838]">MIT License</strong>.
+                Individual participation only &mdash; free with any conference ticket. Build with{' '}
+                <strong className="text-[#120838]">IBM Bob</strong> &amp;{' '}
+                <strong className="text-[#120838]">Databricks</strong> under the{' '}
+                <strong className="text-[#120838]">MIT License</strong> for a{' '}
+                <strong className="text-[#120838]">₹12,000 prize pool</strong>.
               </p>
             </div>
 
@@ -240,7 +232,7 @@ export const DncExperienceZones = () => {
                 className="btn btn--gold btn--sm inline-flex items-center gap-1.5"
               >
                 <FileCheck2 className="w-4 h-4" />
-                <span>Challenge Guidelines</span>
+                <span>Guidelines</span>
               </a>
               <a
                 href="/open-source-challenge-guidelines.pdf"
@@ -251,22 +243,6 @@ export const DncExperienceZones = () => {
                 <span>PDF</span>
               </a>
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5 pt-4 border-t border-black/10">
-            {CHALLENGE_HIGHLIGHTS.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl bg-[#FFFDF5] border border-black/20 px-3.5 py-2.5 shadow-[2px_2px_0px_#120838]"
-              >
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#B45309]">
-                  {item.label}
-                </p>
-                <p className="font-sans text-xs sm:text-sm font-black text-[#120838] mt-0.5">
-                  {item.value}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
       </div>
