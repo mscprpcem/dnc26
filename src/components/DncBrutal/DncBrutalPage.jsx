@@ -22,13 +22,34 @@ import DncRegisterCTA from './DncRegisterCTA.jsx';
 import DncFooter from './DncFooter.jsx';
 import DncAttendeeBadge from './DncAttendeeBadge.jsx';
 import KonfhubCheckoutModal from './KonfhubCheckoutModal.jsx';
+import OpenSourceChallengePopup from './OpenSourceChallengePopup.jsx';
 import { ArrowUp } from 'lucide-react';
 import { scrollToSection, normalizePath } from '../../utils/sectionRouter.js';
+
+// Resets on every page refresh or reopen, while avoiding re-triggering on back navigation inside the same SPA session
+let hasShownChallengePopupOnLoad = false;
 
 export const DncBrutalPage = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [selectedCheckoutTicket, setSelectedCheckoutTicket] = useState(null);
   const [activeModal, setActiveModal] = useState(null); // Single-ticket fallback modal ('checkout' | null)
+  const [showChallengePopup, setShowChallengePopup] = useState(false);
+
+  useEffect(() => {
+    const initialPath = normalizePath(window.location.pathname);
+    if (initialPath !== '/' && initialPath !== '/home' && initialPath !== '/top') return;
+    if (hasShownChallengePopupOnLoad) return;
+
+    const timer = setTimeout(() => {
+      hasShownChallengePopupOnLoad = true;
+      setShowChallengePopup(true);
+    }, 900);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleCloseChallengePopup = () => {
+    setShowChallengePopup(false);
+  };
 
   useEffect(() => {
     document.title = ".NET Conf 2026 Amravati";
@@ -215,6 +236,12 @@ export const DncBrutalPage = () => {
             ? selectedCheckoutTicket
             : null
         }
+      />
+
+      {/* ₹12,000 Open Source Challenge Announcement Popup */}
+      <OpenSourceChallengePopup
+        isOpen={showChallengePopup && !activeModal}
+        onClose={handleCloseChallengePopup}
       />
     </div>
   );
