@@ -82,30 +82,25 @@ export const DncSwags = () => {
           <div>
             <p className="eyebrow">
               <Gift className="w-3.5 h-3.5 text-[#512BD4]" />
-              <span>Official Quiz Prizes &amp; Summit Swags</span>
+              <span>Summit Swags &amp; Prizes</span>
             </p>
             <h2 className="h-sec" style={{ marginBottom: 0 }}>
-              Quiz Prizes Revealed.<br />More Swags Coming Soon.
+              Tech Quiz Prizes.<br />More Drops Soon.
             </h2>
           </div>
           <p className="lede">
-            These 6 official collectibles make up the <strong>Quiz Prizes</strong> for top performers at .NET Conf 2026 Amravati &mdash;{' '}
-            <strong>Open Source Challenge prizes</strong> and other conference swag drops will be unveiled separately soon.
+            Official merchandise below is awarded strictly as <strong>Tech Quiz Prizes</strong> for Ranks 1&ndash;3 at .NET Conf 2026 Amravati. <strong>Open Source Challenge swags</strong> and other conference goodies will be unveiled separately.
           </p>
         </div>
 
-        {/* Quiz Prizes Sub-label Bar */}
-        <div className="swags-category-bar mb-4 flex flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 rounded-xl bg-white border-2 border-[#120838] shadow-[3px_3px_0px_#512BD4]">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-mono text-[10px] sm:text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#FEF3C7] text-[#B45309] border border-[#120838]">
-              Quiz Prizes Only
-            </span>
-            <h3 className="font-display font-black text-sm sm:text-base text-[#120838]">
-              Tech Quiz Winner Merchandise (Ranks 1&ndash;3)
-            </h3>
+        {/* 01: Tech Quiz Prizes Section */}
+        <div className="swags-subhead">
+          <div className="swags-subhead__left">
+            <span className="swags-subhead__index">01</span>
+            <h3 className="swags-subhead__title">Tech Quiz Winner Merchandise (Ranks 1&ndash;3)</h3>
           </div>
-          <span className="font-mono text-[11px] font-bold text-stone-600">
-            OSS Challenge &amp; Other Swags Coming Soon
+          <span className="swags-subhead__tag swags-subhead__tag--quiz">
+            Quiz Prizes Only
           </span>
         </div>
 
@@ -133,9 +128,9 @@ export const DncSwags = () => {
                   >
                     {item.rankTag}
                   </span>
-                  <h3 className="font-display font-black text-lg text-[#120838] leading-snug">
+                  <h4 className="font-display font-black text-lg text-[#120838] leading-snug">
                     {item.name}
-                  </h3>
+                  </h4>
                   <p className="font-sans text-xs sm:text-[13px] text-stone-600 mt-1 leading-relaxed">
                     {item.description}
                   </p>
@@ -152,9 +147,9 @@ export const DncSwags = () => {
               <p className="eyebrow" style={{ marginBottom: '0.2rem' }}>
                 Tech Quiz Rewards
               </p>
-              <h3 className="font-display font-black text-lg sm:text-xl text-[#120838]">
+              <h4 className="font-display font-black text-lg sm:text-xl text-[#120838]">
                 Quiz Winner Swag Kits (Top 3 Ranks)
-              </h3>
+              </h4>
             </div>
 
             <div className="swags-actions flex flex-wrap items-center gap-2.5 shrink-0">
@@ -189,8 +184,18 @@ export const DncSwags = () => {
           </div>
         </div>
 
-        {/* Coming Soon: Open Source Challenge Prizes & Other Swags */}
-        <div className="swags-coming-grid grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+        {/* 02: Open Source Challenge Prizes & Other Swags Coming Soon */}
+        <div className="swags-subhead swags-subhead--upcoming">
+          <div className="swags-subhead__left">
+            <span className="swags-subhead__index">02</span>
+            <h3 className="swags-subhead__title">Open Source Challenge &amp; Other Swags</h3>
+          </div>
+          <span className="swags-subhead__tag swags-subhead__tag--soon">
+            Coming Soon
+          </span>
+        </div>
+
+        <div className="swags-coming-grid grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* OSS Prizes Coming Soon */}
           <div className="swags-coming-card rounded-2xl border-[2.5px] border-dashed border-[#512BD4] bg-white/95 p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[4px_4px_0px_#512BD4]">
             <div>
@@ -203,9 +208,9 @@ export const DncSwags = () => {
                   Coming Soon
                 </span>
               </div>
-              <h3 className="font-display font-black text-lg text-[#120838]">
-                Open Source Challenge Prizes &amp; Swags
-              </h3>
+              <h4 className="font-display font-black text-lg text-[#120838]">
+                OSS Challenge Prizes &amp; Swags
+              </h4>
               <p className="font-sans text-xs sm:text-[13px] text-stone-600 mt-1.5 leading-relaxed">
                 Dedicated winner swags for the ₹12,000 STACK TRACE Open Source Challenge (separate from Quiz Prizes) will be revealed soon.
               </p>
@@ -238,11 +243,11 @@ export const DncSwags = () => {
                   Coming Soon
                 </span>
               </div>
-              <h3 className="font-display font-black text-lg text-[#120838]">
+              <h4 className="font-display font-black text-lg text-[#120838]">
                 More Swags &amp; Conference Goodies
-              </h3>
+              </h4>
               <p className="font-sans text-xs sm:text-[13px] text-stone-600 mt-1.5 leading-relaxed">
-                More attendee swag packs, partner collectibles, and summit goodies will be announced here ahead of 2&ndash;3 Jan 2027.
+                Additional attendee swag packs, partner collectibles, and summit goodies will be announced ahead of 2&ndash;3 Jan 2027.
               </p>
             </div>
 
