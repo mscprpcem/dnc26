@@ -25,21 +25,6 @@ export const DncSpeakerWall = () => {
       id: 2,
       no: '02',
       isConfirmed: true,
-      name: 'Mayank Raj',
-      role: 'Staff Engineer, Infrastructure',
-      company: 'Stripe',
-      image: '/speakers/mayank-raj.jpg',
-      bio: [
-        "I’m a Staff Engineer on Stripe’s Infrastructure team. My work spans distributed systems, security, and data platforms. I care about how systems behave under load, what happens when they fail, and whether the next engineer can understand the decisions behind them.",
-        "Previously, I worked on security and cryptography at Salesforce and led a team of engineers building data and machine learning systems at Cactus Labs.",
-        "I speak about infrastructure, cloud security, and practical AI. My talks use concrete examples to explain what happens beneath the abstractions, where the trade-offs sit, and what you can apply to your own systems.",
-        "I’m also an OpenAI Codex Ambassador and AWS Community Builder. Outside engineering, I play the violin, trek, and tinker with drones.",
-      ],
-    },
-    {
-      id: 3,
-      no: '03',
-      isConfirmed: true,
       name: 'Monali Nayak',
       role: 'Senior Platform Engineer - AI',
       separator: ' @ ',
@@ -50,6 +35,25 @@ export const DncSpeakerWall = () => {
         'Monali Nayak is a Senior AI Platform Engineer at Elastic and a Docker Captain. Building at the intersection of Platform and AI with 6+ years of experience in scaling resilient systems, she specializes in enterprise GenAI workloads, leading cloud re-architecture on GKE, and driving the adoption of LLM Gateways and MCP servers.',
         'A former researcher and Smart India Hackathon evaluator, Monali has a track record of delivering measurable impact across investment banks and research institutes. As an active tech speaker, she is dedicated to breaking down complex DevOps, SRE, and AI Infrastructure concepts into clear, actionable insights.',
       ],
+    },
+    {
+      id: 3,
+      no: '03',
+      isConfirmed: true,
+      name: 'Paras Thakur',
+      role: 'Solutions Engineer',
+      separator: ' @ ',
+      company: 'Google | Content Creator | Public Speaker',
+      companyColor: '#4285F4',
+      image: '/speakers/paras-thakur.jpg',
+      bio: [
+        'Paras Thakur is a Technical Solutions Engineer at Google, where he leverages his expertise in cloud solutions. Beyond his role at Google, he actively contributes to the community through his YouTube channel, providing valuable resources and support for cloud and career development.',
+      ],
+      session: {
+        title: 'Roadmap to Cloud Engineering: From Fundamentals to Your First GKE Cluster',
+        summary: 'Explore a Cloud Engineering learning path from Linux and networking to containers, IaC, and reliability, then build, deploy to, and scale an application on a live GKE cluster.',
+        description: 'Want to break into Cloud Engineering but unsure where to start? This interactive session breaks down the complete Cloud Engineering roadmap—from Linux, networking, and core cloud concepts to containers, IaC, and reliability—before wrapping up with a beginner-friendly hands-on workshop where we create a live Google Kubernetes Engine (GKE) cluster, unpack how Control Plane (Master) and Worker Nodes operate, and deploy and scale a real application.',
+      },
     },
     {
       id: 4,
@@ -270,6 +274,26 @@ export const DncSpeakerWall = () => {
                   {paragraph}
                 </p>
               ))}
+              {selectedSpeaker.session && (
+                <div className="mt-4 pt-4 border-t-2 border-black/10 space-y-2">
+                  <span className="inline-block px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-black/20 text-[#512BD4] font-mono text-[10px] sm:text-xs font-black uppercase">
+                    Session
+                  </span>
+                  <h4 className="font-sans font-black text-sm sm:text-base text-[#120838] leading-snug">
+                    {selectedSpeaker.session.title}
+                  </h4>
+                  {selectedSpeaker.session.summary && (
+                    <p className="text-stone-800 font-medium">
+                      {selectedSpeaker.session.summary}
+                    </p>
+                  )}
+                  {selectedSpeaker.session.description && (
+                    <p className="text-stone-700 font-normal">
+                      {selectedSpeaker.session.description}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Modal Bottom Bar */}
