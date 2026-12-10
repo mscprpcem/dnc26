@@ -613,6 +613,13 @@ main > [id] {
   transition: color var(--t-fast) linear, background var(--t-fast) linear;
 }
 
+@media (max-width: 1180px) and (min-width: 1024px) {
+  .nav__link {
+    padding: .45rem .58rem;
+    font-size: .82rem;
+  }
+}
+
 .nav__link:hover {
   color: var(--purple);
   background: rgba(81, 43, 212, 0.08);
@@ -4745,5 +4752,61 @@ body:has(.modal-container-wrapper) button[aria-label="Scroll to top"] {
   .oss-popup-body {
     padding: 0.95rem !important;
     gap: 0.75rem;
+  }
+}
+
+/* ============================================================
+   SWAGS SECTION RESPONSIVE MEDIA QUERIES
+   ============================================================ */
+@media (max-width: 768px) {
+  .swags-winner-box {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .swags-category-bar {
+    padding: 0.7rem 0.85rem !important;
+  }
+
+  .swags-grid {
+    gap: 1rem !important;
+  }
+
+  .swags-card {
+    border-radius: 14px !important;
+    box-shadow: 4px 4px 0px #120838 !important;
+  }
+
+  .swags-winner-box {
+    padding: 1.1rem 0.95rem !important;
+    border-radius: 14px !important;
+    box-shadow: 4px 4px 0px #D600AA !important;
+  }
+
+  .swags-coming-grid {
+    gap: 1rem !important;
+  }
+
+  .swags-coming-card {
+    padding: 1.1rem 0.95rem !important;
+    border-radius: 14px !important;
+  }
+
+  .swags-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .swags-actions .btn {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .swags-card__body {
+    padding: 0.9rem !important;
   }
 }

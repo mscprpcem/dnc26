@@ -391,8 +391,8 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                   </div>
                 </div>
                 <div className="mt-4 pt-3 border-t border-black/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold text-[#120838]">
-                  <span>TOTAL PRIZE POOL</span>
-                  <span className="text-[#512BD4]">₹12,000 (Individual Winners)</span>
+                  <span>TOTAL PRIZE POOL: ₹12,000 (INDIVIDUAL)</span>
+                  <span className="text-[#512BD4]">OSS SWAGS COMING SOON</span>
                 </div>
               </div>
             </div>

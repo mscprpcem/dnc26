@@ -33,6 +33,7 @@ export const DncNavbar = ({ onOpenRegister }) => {
     { label: 'Tickets', href: '/tickets' },
     { label: 'Badge', href: '/badge' },
     { label: 'Sponsors', href: '/sponsors' },
+    { label: 'Swags', href: '/swags' },
     { label: 'Challenge', href: '/oss' },
   ];
 
