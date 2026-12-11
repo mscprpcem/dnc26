@@ -280,6 +280,25 @@ export const DncSponsors = () => {
               <i></i>
             </div>
             <div className="slots">
+              {/* Databricks */}
+              <a
+                href="https://www.databricks.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sponsor-tile hover:border-[#FF3621]"
+                title="Databricks"
+                aria-label="Databricks"
+                data-sponsor-name="Databricks"
+              >
+                <img
+                  src="/logos/databricks-logo.svg"
+                  alt="Databricks"
+                  className="sponsor-tile-img"
+                  loading="lazy"
+                />
+                <span className="sponsor-tooltip">Databricks</span>
+              </a>
+
               <button
                 type="button"
                 onClick={() => handleOpenInquiryModal('SILVER SPONSOR (₹25,000)')}
