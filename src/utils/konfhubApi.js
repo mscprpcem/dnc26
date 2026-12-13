@@ -1,4 +1,5 @@
 // KonfHub Event & Ticketing Integration Utilities for .NET Conf 2026 Amravati
+import { SHOW_XYZ_SPONSORSHIP } from '../config/sponsorshipConfig.js';
 
 export const KONFHUB_SLUG = 'dnc26';
 export const KONFHUB_EVENT_URL = 'https://konfhub.com/dnc26';
@@ -191,10 +192,14 @@ const parseTicketHtmlDocument = (html) => {
   }
 };
 
+const shouldIncludePerk = (text) =>
+  Boolean(text) && (SHOW_XYZ_SPONSORSHIP || !/\.xyz\b/i.test(text));
+
 export const extractTicketPerks = (descriptionHtml, fallbackPerks = []) => {
+  const safeFallback = (fallbackPerks || []).filter((text) => shouldIncludePerk(text));
   const doc = parseTicketHtmlDocument(descriptionHtml);
   if (!doc) {
-    return fallbackPerks.map((text) => ({ text, linkUrl: null, linkText: null }));
+    return safeFallback.map((text) => ({ text, linkUrl: null, linkText: null }));
   }
 
   const items = Array.from(doc.querySelectorAll('li'))
@@ -210,10 +215,10 @@ export const extractTicketPerks = (descriptionHtml, fallbackPerks = []) => {
         linkText,
       };
     })
-    .filter((item) => item.text);
+    .filter((item) => shouldIncludePerk(item.text));
 
   if (!items.length) {
-    return fallbackPerks.map((text) => ({ text, linkUrl: null, linkText: null }));
+    return safeFallback.map((text) => ({ text, linkUrl: null, linkText: null }));
   }
 
   return items;
@@ -227,6 +232,7 @@ export const fetchKonfhubTickets = async () => {
   const enrichFallback = DEFAULT_KONFHUB_TIERS.map((tier) => ({
     ...tier,
     ...(DEFAULT_TIER_BADGE_STYLES[tier.slug] || {}),
+    perks: (tier.perks || []).filter((text) => shouldIncludePerk(text)),
     parsedPerks: extractTicketPerks(tier.description, tier.perks),
   }));
 

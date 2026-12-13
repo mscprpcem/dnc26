@@ -4,6 +4,8 @@
  * Set your deployed Google Apps Script URL in your local `.env` file:
  * VITE_SPONSORSHIP_SCRIPT_URL="https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
  */
+export const SHOW_XYZ_SPONSORSHIP = false;
+
 export const SPONSORSHIP_API_ENDPOINT = 
   import.meta.env.VITE_SPONSORSHIP_SCRIPT_URL || 
   import.meta.env.VITE_WEBHOOK_URL || 

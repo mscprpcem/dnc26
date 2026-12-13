@@ -14,7 +14,11 @@ import {
   Check,
   X
 } from 'lucide-react';
-import { SPONSORSHIP_API_ENDPOINT, SPONSORSHIP_TIER_OPTIONS } from '../../config/sponsorshipConfig.js';
+import {
+  SPONSORSHIP_API_ENDPOINT,
+  SPONSORSHIP_TIER_OPTIONS,
+  SHOW_XYZ_SPONSORSHIP,
+} from '../../config/sponsorshipConfig.js';
 
 export const DncSponsors = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -417,23 +421,25 @@ export const DncSponsors = () => {
               </a>
 
               {/* .xyz */}
-              <a
-                href="https://gen.xyz/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sponsor-tile hover:border-[#120838]"
-                title=".xyz Domains"
-                aria-label=".xyz Domains"
-                data-sponsor-name=".xyz Domains"
-              >
-                <img
-                  src="/logos/xyz-logo-color.png"
-                  alt=".xyz Domains"
-                  className="sponsor-tile-img"
-                  loading="lazy"
-                />
-                <span className="sponsor-tooltip">.xyz Domains</span>
-              </a>
+              {SHOW_XYZ_SPONSORSHIP && (
+                <a
+                  href="https://gen.xyz/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sponsor-tile hover:border-[#120838]"
+                  title=".xyz Domains"
+                  aria-label=".xyz Domains"
+                  data-sponsor-name=".xyz Domains"
+                >
+                  <img
+                    src="/logos/xyz-logo-color.png"
+                    alt=".xyz Domains"
+                    className="sponsor-tile-img"
+                    loading="lazy"
+                  />
+                  <span className="sponsor-tooltip">.xyz Domains</span>
+                </a>
+              )}
 
               {/* In-Kind Inquiry Slot */}
               <button
