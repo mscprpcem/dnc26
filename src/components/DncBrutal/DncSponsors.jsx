@@ -420,6 +420,25 @@ export const DncSponsors = () => {
                 <span className="sponsor-tooltip">Packt</span>
               </a>
 
+              {/* .NET Foundation */}
+              <a
+                href="https://dotnetfoundation.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sponsor-tile hover:border-[#68217A]"
+                title=".NET Foundation"
+                aria-label=".NET Foundation"
+                data-sponsor-name=".NET Foundation"
+              >
+                <img
+                  src="/logos/dotnet-foundation-logo.svg"
+                  alt=".NET Foundation"
+                  className="sponsor-tile-img sponsor-tile-img--square"
+                  loading="lazy"
+                />
+                <span className="sponsor-tooltip">.NET Foundation</span>
+              </a>
+
               {/* .xyz */}
               {SHOW_XYZ_SPONSORSHIP && (
                 <a
