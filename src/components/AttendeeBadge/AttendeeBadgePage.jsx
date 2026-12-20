@@ -70,7 +70,7 @@ export const AttendeeBadgePage = ({ onBack }) => {
             <div className="hidden md:flex items-center gap-2 border-r border-black/15 pr-3 text-xs font-mono font-bold text-stone-600">
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-[#512BD4]" />
-                January 2–3, 2027
+                January 3, 2027
               </span>
               <span>•</span>
               <span className="flex items-center gap-1.5">

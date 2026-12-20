@@ -605,7 +605,7 @@ export const fetchKonfhubChampionsData = async () => {
       referrals: [],
       totalReferees: 0,
       count: 0,
-      eventStartDate: '2027-01-02',
+      eventStartDate: '2027-01-03',
       eventEndDate: '2027-01-03',
     };
     let hasLiveLeaderboard = false;
@@ -623,7 +623,7 @@ export const fetchKonfhubChampionsData = async () => {
         })),
         totalReferees: Number(lbPayload?.total_referees ?? 0),
         count: Number(lbPayload?.count ?? rawReferrals.length),
-        eventStartDate: lbPayload?.event_start_date || '2027-01-02',
+        eventStartDate: lbPayload?.event_start_date || '2027-01-03',
         eventEndDate: lbPayload?.event_end_date || '2027-01-03',
       };
     }
@@ -645,7 +645,7 @@ export const fetchKonfhubChampionsData = async () => {
         referrals: [],
         totalReferees: 0,
         count: 0,
-        eventStartDate: '2027-01-02',
+        eventStartDate: '2027-01-03',
         eventEndDate: '2027-01-03',
       },
       syncedAt: new Date().toISOString(),

@@ -10,7 +10,7 @@
 **Central India's Premier Microsoft Ecosystem & Developer Summit**  
 Organized by **Microsoft Student Club (MSC)** at **P. R. Pote Patil College of Engineering and Management (PRPCEM)**
 
-- 📅 **Date:** Saturday & Sunday, January 2–3, 2027  
+- 📅 **Date:** Sunday, January 3, 2027  
 - 📍 **Venue:** P. R. Pote Patil College of Engineering and Management (PRPCEM), Pote Estate, Kathora Road, Amravati, Maharashtra 444602  
 - 🌐 **Live Platform:** [dnc.mscprpcem.tech](https://dnc.mscprpcem.tech)
 

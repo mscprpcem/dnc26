@@ -14,7 +14,7 @@ export const DncFAQ = () => {
     },
     {
       q: 'What are the main conference themes and focus areas?',
-      a: 'The single-stage summit is built upon four interconnected technical pillars across two days: (1) Generative AI & Autonomous Agents, (2) GitHub Copilot, DevOps & Automation, (3) Microsoft Azure Cloud Architecture, and (4) Modern .NET 11 & High-Performance C#.',
+      a: 'The single-stage summit is built upon four interconnected technical pillars on Sunday, January 3, 2027: (1) Generative AI & Autonomous Agents, (2) GitHub Copilot, DevOps & Automation, (3) Microsoft Azure Cloud Architecture, and (4) Modern .NET 11 & High-Performance C#.',
     },
     {
       q: "What is included with my delegate pass?",
@@ -26,7 +26,7 @@ export const DncFAQ = () => {
     },
     {
       q: 'What delegate passes are available and is there a student rate?',
-      a: 'Our Early Bird Pass (₹200) is sold out. Regular Tickets (₹250) and VIP Passes (₹500) are currently open for students, faculty, and working professionals—including full 2-day access, welcome kit, meals, and digital credentials.',
+      a: 'Our Early Bird Pass (₹200) is sold out. Regular Tickets (₹250) and VIP Passes (₹500) are currently open for students, faculty, and working professionals—including full-day access, welcome kit, meals, and digital credentials.',
     },
     {
       q: 'Can our college group or dev team book passes together?',
@@ -34,26 +34,13 @@ export const DncFAQ = () => {
     },
     {
       q: 'Where and when is the event taking place?',
-      a: 'The summit takes place on Saturday & Sunday, 2–3 January 2027 at Swami Vivekanand Auditorium, PRPCEM, Kathora Road, Amravati, Maharashtra.',
+      a: 'The summit takes place on Sunday, 3 January 2027 at Swami Vivekanand Auditorium, PRPCEM, Kathora Road, Amravati, Maharashtra.',
     },
     {
-      q: 'How can I submit a talk proposal or become a sponsor?',
+      q: 'Are speaker submissions or sponsorships still open?',
       a: (
         <>
-          Our Call for Speakers is open on Sessionize for 40-minute deep dives and 20-minute lightning sessions. For sponsorship opportunities, explore our{' '}
-          <a
-            href="/sponsorship"
-            onClick={(e) => {
-              e.preventDefault();
-              window.history.pushState({}, '', '/sponsorship');
-              window.dispatchEvent(new PopStateEvent('popstate'));
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="text-[#512BD4] font-bold underline hover:text-[#4122AA] transition-colors"
-          >
-            Sponsorship Prospectus
-          </a>{' '}
-          or email us at{' '}
+          Both our Call for Speakers and sponsorships for .NET Conf 2026 Amravati are now closed. For general inquiries, email us at{' '}
           <a
             href="mailto:dotnetconfamt@prpotepatilengg.ac.in"
             className="text-[#512BD4] font-bold underline hover:text-[#4122AA] transition-colors"

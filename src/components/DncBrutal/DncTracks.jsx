@@ -13,7 +13,7 @@ export const DncTracks = () => {
             Themes &amp; Key Pillars
           </h2>
           <p className="lede" style={{ marginInline: 'auto' }}>
-            Core technical pillars spanning Generative AI &amp; Autonomous Agents, GitHub Copilot &amp; DevOps, Microsoft Azure Cloud, and Modern .NET 11 across two days on a single stage.
+            Core technical pillars spanning Generative AI &amp; Autonomous Agents, GitHub Copilot &amp; DevOps, Microsoft Azure Cloud, and Modern .NET 11 on a single stage.
           </p>
         </div>
 
@@ -24,7 +24,7 @@ export const DncTracks = () => {
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border-2 border-black bg-[#FAF8FF] text-[#512BD4] shadow-[2px_2px_0px_#120838] mb-6">
               <span className="w-2.5 h-2.5 rounded-full bg-[#512BD4]"></span>
               <span className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider">
-                Single-Stage · 2-Day Agenda
+                Single-Stage · Full-Day Agenda
               </span>
             </div>
 
@@ -50,14 +50,14 @@ export const DncTracks = () => {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
                 className="btn btn--primary cursor-pointer"
-                href="#cfp"
+                href="#schedule"
                 onClick={(e) => {
                   e.preventDefault();
-                  const el = document.getElementById('cfp');
+                  const el = document.getElementById('schedule');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                <span>Call for Speakers</span>
+                <span>View Schedule</span>
                 <svg className="btn__arrow" width="16" height="16" aria-hidden="true">
                   <use href="#i-arrow" />
                 </svg>

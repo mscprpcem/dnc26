@@ -430,7 +430,7 @@ export const DncAttendeeBadge = ({ isModal = false, isStandalonePage = false }) 
     }
     ctx.fillStyle = T.ink;
     ctx.font = `800 32px ${T.fontDisplay}`;
-    ctx.fillText('January 2–3, 2027', leftX + 48, botY);
+    ctx.fillText('January 3, 2027', leftX + 48, botY);
 
     // Venue
     const venueY = 848;
@@ -809,7 +809,7 @@ export const DncAttendeeBadge = ({ isModal = false, isStandalonePage = false }) 
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <Calendar className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 md:w-5 md:h-5 text-[#120838] shrink-0" />
                   <span className="font-sans font-black text-[10.5px] xs:text-xs sm:text-sm md:text-base text-[#0E0329] leading-tight">
-                    January 2–3, 2027
+                    January 3, 2027
                   </span>
                 </div>
 

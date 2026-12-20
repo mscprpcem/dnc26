@@ -36,7 +36,7 @@ export const ChampionsPage = ({ onBack }) => {
     referrals: [],
     totalReferees: 0,
     count: 0,
-    eventStartDate: '2027-01-02',
+    eventStartDate: '2027-01-03',
     eventEndDate: '2027-01-03',
   });
   const [isLoading, setIsLoading] = useState(true);
@@ -131,7 +131,7 @@ export const ChampionsPage = ({ onBack }) => {
 
   const buildWhatsAppShareUrl = (bookingId) => {
     const base = (campaign.referralRegistrationUrl || KONFHUB_EVENT_URL).replace(/\/?$/, '/');
-    const eventDateLabel = leaderboard.eventStartDate || '2027-01-02';
+    const eventDateLabel = leaderboard.eventStartDate || '2027-01-03';
     const text = `I am attending ${campaign.eventName || '.NET Conf 2026 Amravati'} on ${eventDateLabel}. For registration and event details: ${base}?referred_by=${bookingId}&referral_mode=whatsapp`;
     return `https://web.whatsapp.com/send?text=${encodeURIComponent(text)}`;
   };
@@ -168,7 +168,7 @@ export const ChampionsPage = ({ onBack }) => {
             <div className="hidden lg:flex items-center gap-2 border-r border-black/15 pr-3 text-xs font-mono font-bold text-stone-600">
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-[#512BD4]" />
-                January 2–3, 2027
+                January 3, 2027
               </span>
               <span>•</span>
               <span className="flex items-center gap-1.5">

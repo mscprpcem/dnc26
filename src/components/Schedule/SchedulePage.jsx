@@ -1,16 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { 
-  ArrowLeft, 
-  MapPin, 
+import {
+  ArrowLeft,
+  MapPin,
   ArrowRight,
-  ExternalLink,
   Mic,
   Share2,
   Check,
   Calendar
 } from 'lucide-react';
 import { SessionizeSchedule } from './SessionizeSchedule.jsx';
-import { SESSIONIZE_PUBLIC_URL } from '../../utils/sessionizeApi.js';
 
 export const SchedulePage = ({ onBack }) => {
   const [copiedLink, setCopiedLink] = useState(false);
@@ -31,7 +29,7 @@ export const SchedulePage = ({ onBack }) => {
         title: '.NET Conf 2026 Amravati - Conference Schedule',
         text: 'Explore the sessions, meet the speakers, and plan your conference experience at .NET Conf 2026 Amravati.',
         url: window.location.href,
-      }).catch(() => {});
+      }).catch(() => { });
     } else {
       navigator.clipboard.writeText(window.location.href).then(() => {
         setCopiedLink(true);
@@ -51,7 +49,7 @@ export const SchedulePage = ({ onBack }) => {
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-black font-sans selection:bg-[#512BD4] selection:text-white pb-16 relative">
-      
+
       {/* Top Banner & Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-[2.5px] border-black px-4 sm:px-8 py-3 shadow-[0px_4px_0px_0px_#000]">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
@@ -93,7 +91,7 @@ export const SchedulePage = ({ onBack }) => {
 
       {/* Main Schedule Container */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        
+
         {/* Title Hero Card */}
         <div className="bg-[#512BD4] text-white border-[3px] border-black rounded-3xl p-6 sm:p-10 shadow-[6px_6px_0px_0px_#000] sm:shadow-[8px_8px_0px_0px_#000] mb-8 relative overflow-hidden">
           <div className="inline-flex items-center gap-2 bg-[#00E5FF] text-black text-xs font-mono font-black px-3 py-1 rounded-full uppercase border-[1.5px] border-black mb-4 shadow-[2px_2px_0px_0px_#000]">
@@ -111,7 +109,7 @@ export const SchedulePage = ({ onBack }) => {
           </p>
 
           <div className="mt-6 pt-4 border-t border-white/20 flex flex-wrap items-center gap-4 text-xs font-mono text-white/80">
-            <span>DATE: SATURDAY &amp; SUNDAY, JANUARY 2–3, 2027</span>
+            <span>DATE: SUNDAY, JANUARY 3, 2027</span>
             <span>•</span>
             <span>VENUE: SWAMI VIVEKANAND AUDITORIUM, PRPCEM, AMRAVATI</span>
             <span>•</span>
@@ -121,7 +119,7 @@ export const SchedulePage = ({ onBack }) => {
 
         {/* Primary Schedule Section */}
         <div className="bg-white rounded-3xl border-[2.5px] sm:border-[3px] border-black shadow-[6px_6px_0px_0px_#000] p-4 sm:p-8 md:p-10 mb-10">
-          <SessionizeSchedule 
+          <SessionizeSchedule
             showHeader={false}
             defaultView="gridSmart"
           />
@@ -135,21 +133,12 @@ export const SchedulePage = ({ onBack }) => {
                 <Mic className="w-5 h-5" />
               </div>
               <h4 className="text-base font-black font-sans uppercase text-black mb-1.5">
-                Call for Speakers (CFP)
+                Call for Speakers (Closed)
               </h4>
-              <p className="text-xs sm:text-sm text-stone-600 font-sans leading-relaxed mb-4">
-                Got a talk on Generative AI &amp; Autonomous Agents, GitHub Copilot &amp; DevOps, Azure Cloud Architecture, or Modern .NET 11? Submit your session proposal on Sessionize today!
+              <p className="text-xs sm:text-sm text-stone-600 font-sans leading-relaxed">
+                Speaker submissions on Sessionize for .NET Conf 2026 Amravati have closed. Thank you to everyone who submitted a session proposal!
               </p>
             </div>
-            <a
-              href={SESSIONIZE_PUBLIC_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-mono font-bold text-[#512BD4] hover:underline inline-flex items-center gap-1 self-start"
-            >
-              <span>Submit Talk via Sessionize</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
           </div>
 
           <div className="p-6 rounded-2xl bg-white border-[2px] sm:border-[2.5px] border-black shadow-[4px_4px_0px_0px_#000] flex flex-col justify-between">
@@ -188,9 +177,6 @@ export const SchedulePage = ({ onBack }) => {
             <button type="button" onClick={handleBackToHome} className="hover:underline cursor-pointer">
               Home
             </button>
-            <a href={SESSIONIZE_PUBLIC_URL} target="_blank" rel="noopener noreferrer" className="hover:underline">
-              Sessionize CFP
-            </a>
             <a href="https://www.mscprpcem.tech" target="_blank" rel="noopener noreferrer" className="hover:underline">
               MSC PRPCEM
             </a>

@@ -15,7 +15,7 @@ export const DncTickets = ({
   hideSoldOut = false,
   sectionId = 'tickets',
   bandClass = '',
-  eyebrowText = 'Official Delegate Passes · Jan 2–3, 2027',
+  eyebrowText = 'Official Delegate Passes · Jan 3, 2027',
   headingNode = null,
   ledeText = "Select your pass below to attend Central India's largest Microsoft developer summit at PRPCEM Amravati.",
 }) => {
@@ -170,7 +170,7 @@ export const DncTickets = ({
                         {f.price}
                       </span>
                       <span className="text-xs font-mono text-stone-500 uppercase">
-                        / Full 2-Day Pass
+                        / Full-Day Pass
                       </span>
                     </div>
                     {isSoldOut && (

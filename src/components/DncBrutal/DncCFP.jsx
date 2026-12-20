@@ -6,14 +6,14 @@ export const DncCFP = () => {
       <div className="wrap">
         <div className="sechead sechead--split">
           <div>
-            <p className="eyebrow">Call for speakers</p>
+            <p className="eyebrow">Call for speakers &middot; Closed</p>
             <h2 className="h-sec" style={{ marginBottom: 0 }}>
-              The stage is yours.<br />
-              Share your .NET story.
+              Call for Speakers<br />
+              is now closed.
             </h2>
           </div>
           <p className="lede">
-            Whether you are a Microsoft MVP, open-source maintainer, cloud practitioner, or student builder with an ambitious project &mdash; our Call for Proposals is open on Sessionize!
+            Thank you to everyone who submitted a talk proposal for .NET Conf 2026 Amravati. Speaker submissions on Sessionize have closed &mdash; explore our confirmed speakers and schedule below.
           </p>
         </div>
 
@@ -60,28 +60,32 @@ export const DncCFP = () => {
           </article>
         </div>
 
-        {/* Call For Speakers Box */}
+        {/* Call For Speakers Closed Box */}
         <div className="cfp">
           <div className="cfp__main">
-            <p className="eyebrow" style={{ margin: 0 }}>Call for Proposals</p>
+            <p className="eyebrow" style={{ margin: 0 }}>Call for Proposals &middot; Closed</p>
             <h3 style={{ marginTop: '0.4rem', marginBottom: '0.8rem' }}>
-              Put your session on the official schedule.
+              Submissions are no longer open.
             </h3>
             <p>
-              First-time speaker or veteran Microsoft MVP &mdash; full deep-dives and lightning sessions are equally welcomed across Generative AI, DevOps, Cloud Architecture &amp; Modern .NET.
+              We are grateful to all speakers, MVPs, and community builders who sent in proposals across Generative AI, DevOps, Cloud Architecture &amp; Modern .NET.
             </p>
 
             <div className="cfp__cta">
               <a
                 className="btn btn--primary btn--lg"
-                href="https://sessionize.com/dnc26/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#speakers"
               >
-                <span>Submit your session on Sessionize</span>
+                <span>Meet Our Speakers</span>
                 <svg className="btn__arrow" width="18" height="18" aria-hidden="true">
                   <use href="#i-arrow" />
                 </svg>
+              </a>
+              <a
+                className="btn btn--ghost btn--lg"
+                href="#schedule"
+              >
+                <span>View Schedule</span>
               </a>
             </div>
           </div>

@@ -82,7 +82,7 @@ export const DncSpeakerWall = () => {
       bio: [
         "Rutuja Ghongade is a Microsoft Student Ambassador who led Vidarbha's first Microsoft Student Club (MSC PRPCEM) at P. R. Pote Patil College of Engineering and Management, Amravati.",
         "Through her leadership, she helped establish and grow a thriving student developer community across the region—uniting builders around Microsoft technologies, modern .NET, GitHub, cloud engineering, and hands-on workshops and summits.",
-        "At .NET Conf 2026 Amravati, Rutuja delivers the Day 2 Welcome Note and MSC PRPCEM Overview, sharing the story and vision behind Vidarbha's pioneering Microsoft Student Club.",
+        "At .NET Conf 2026 Amravati, Rutuja delivers the Welcome Note and MSC PRPCEM Overview, sharing the story and vision behind Vidarbha's pioneering Microsoft Student Club.",
       ],
     },
     { id: 6, no: '06', isConfirmed: false, color: '#16A34A', gradient: 'linear-gradient(180deg, #DCFCE7 0%, #BBF7D0 100%)' },

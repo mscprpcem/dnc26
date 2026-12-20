@@ -50,7 +50,7 @@ export const DncVenue = () => {
                     <span>Schedule Window</span>
                   </div>
                   <div className="text-[#120838] font-bold">
-                    Jan 2–3, 2027 · 8:30 AM – 6:00 PM IST
+                    Jan 3, 2027 · 8:30 AM – 6:00 PM IST
                   </div>
                 </div>
               </div>
