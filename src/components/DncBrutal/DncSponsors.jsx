@@ -28,7 +28,38 @@ export const DncSponsors = () => {
                   TITLE
                 </span>
               </div>
-              <b style={{ color: '#120838' }}>Host Institution &amp; Title Partner</b>
+              <b style={{ color: '#120838' }}>Title Partner</b>
+              <i></i>
+            </div>
+            <div className="slots">
+              {/* IBM User Group Amravati */}
+              <div
+                className="sponsor-tile hover:border-[#120838]"
+                title="IBM User Group Amravati"
+                aria-label="IBM User Group Amravati"
+                data-sponsor-name="IBM User Group Amravati"
+              >
+                <img
+                  src="/logos/User-Groups-page-promo.png"
+                  alt="IBM User Group Amravati"
+                  className="sponsor-tile-img sponsor-tile-img--square"
+                  loading="lazy"
+                />
+                <span className="sponsor-tooltip">IBM User Group Amravati</span>
+              </div>
+            </div>
+          </div>
+
+          {/* 2. HOST INSTITUTE */}
+          <div className="tier">
+            <div className="tier__h">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#FAF8FF] border border-black/40 shadow-[2px_2px_0px_#120838]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#512BD4]"></span>
+                <span className="font-mono text-xs font-black uppercase text-[#120838] tracking-wider">
+                  HOST
+                </span>
+              </div>
+              <b style={{ color: '#120838' }}>Host Institute</b>
               <i></i>
             </div>
             <div className="slots">
@@ -212,22 +243,6 @@ export const DncSponsors = () => {
               <i></i>
             </div>
             <div className="slots">
-              {/* IBM User Group Amravati */}
-              <div
-                className="sponsor-tile hover:border-[#120838]"
-                title="IBM User Group Amravati"
-                aria-label="IBM User Group Amravati"
-                data-sponsor-name="IBM User Group Amravati"
-              >
-                <img
-                  src="/logos/User-Groups-page-promo.png"
-                  alt="IBM User Group Amravati"
-                  className="sponsor-tile-img sponsor-tile-img--square"
-                  loading="lazy"
-                />
-                <span className="sponsor-tooltip">IBM User Group Amravati</span>
-              </div>
-
               {/* Global AI Amravati */}
               <div
                 className="sponsor-tile hover:border-[#d5522b]"
