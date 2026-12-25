@@ -4805,7 +4805,7 @@ body:has(.modal-container-wrapper) button[aria-label="Scroll to top"] {
 .swag-flip__img--contain {
   object-fit: contain;
   padding: 0.75rem;
-  background: #FFFFFF;
+  background: transparent;
 }
 
 .swag-flip__back {

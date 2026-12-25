@@ -230,7 +230,61 @@ export const DncSponsors = () => {
             </div>
           </div>
 
-          {/* 4. COMMUNITY SUPPORT */}
+          {/* 4. SWAG PARTNERS */}
+          <div className="tier">
+            <div className="tier__h">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#E0F2FE] border border-black/40 shadow-[2px_2px_0px_#120838]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#0284C7]"></span>
+                <span className="font-mono text-xs font-black uppercase text-[#120838] tracking-wider">
+                  SWAG PARTNERS
+                </span>
+              </div>
+              <b style={{ color: '#120838' }}>Official Swag &amp; Merchandise Partners</b>
+              <i></i>
+            </div>
+            <div className="slots">
+              {/* Event Door */}
+              <a
+                href="https://eventdoor.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sponsor-tile sponsor-tile--wide hover:border-[#006CB5]"
+                title="Event Door"
+                aria-label="Event Door"
+                data-sponsor-name="Event Door"
+              >
+                <img
+                  src="/logos/event-door-logo.png"
+                  alt="Event Door — Tech | Swags | Community"
+                  className="sponsor-tile-img sponsor-tile-img--wide"
+                  loading="lazy"
+                />
+                <span className="sponsor-tooltip">Event Door</span>
+              </a>
+
+              {/* Databricks User Group Amravati */}
+              <a
+                href="https://usergroups.databricks.com/amravati-databricks-user-group/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sponsor-tile sponsor-tile--wide hover:border-[#FF3621]"
+                title="Databricks User Group Amravati"
+                aria-label="Databricks User Group Amravati"
+                data-sponsor-name="Databricks User Group Amravati"
+              >
+                <img
+                  src="/logos/databricks-user-group-amravati.png"
+                  alt="Databricks User Group Amravati"
+                  className="sponsor-tile-img sponsor-tile-img--wide"
+                  style={{ maxHeight: '58px', height: '54px' }}
+                  loading="lazy"
+                />
+                <span className="sponsor-tooltip">Databricks User Group Amravati</span>
+              </a>
+            </div>
+          </div>
+
+          {/* 5. COMMUNITY SUPPORT */}
           <div className="tier">
             <div className="tier__h">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#FCE7F3] border border-black/40 shadow-[2px_2px_0px_#120838]">
@@ -320,7 +374,7 @@ export const DncSponsors = () => {
             </div>
           </div>
 
-          {/* 5. CFP PARTNER */}
+          {/* 6. CFP PARTNER */}
           <div className="tier">
             <div className="tier__h">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#EDE9FE] border border-black/40 shadow-[2px_2px_0px_#120838]">
