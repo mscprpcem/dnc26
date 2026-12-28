@@ -1,40 +1,50 @@
 import React, { useState } from 'react';
 import {
-  Network,
-  Users,
   Gamepad2,
   BookOpen,
   RotateCw,
   ArrowRight,
   Download,
   FileCheck2,
+  ExternalLink,
 } from 'lucide-react';
 import { scrollToSection } from '../../utils/sectionRouter.js';
 
 const experienceZones = [
   {
-    id: 'tcp-handshake',
-    name: 'TCP HANDSHAKE',
-    category: 'Networking Zone',
-    icon: Network,
-    themeColor: '#0284C7',
-    accentBg: '#E0F2FE',
-    accentBorder: '#0284C7',
-    badgeText: '#0369A1',
-    cardBackBg: '#F0F9FF',
-    description: 'Networking zone for attendees and developers to connect and collaborate.',
+    id: 'ibm-ug-booth',
+    name: 'IBM UG Amravati',
+    category: 'Community Booth',
+    logo: '/logos/User-Groups-page-promo.png',
+    logoClass: 'w-16 h-16 sm:w-20 sm:h-20 object-contain',
+    themeColor: '#0F62FE',
+    accentBg: '#EFF6FF',
+    accentBorder: '#0F62FE',
+    badgeText: '#1D4ED8',
+    cardBackBg: '#F0F6FF',
+    description:
+      'Visit the IBM User Group Amravati booth for IBM Bob, IBM Cloud, meetups, swags, and organizer Q&A.',
+    ctaLabel: 'Visit IBM UG',
+    ctaHref: 'https://ibmugamt.tech/',
+    isExternal: true,
   },
   {
-    id: 'peer-to-peer',
-    name: 'PEER TO PEER',
-    category: 'Community Zone',
-    icon: Users,
-    themeColor: '#16A34A',
-    accentBg: '#DCFCE7',
-    accentBorder: '#16A34A',
-    badgeText: '#15803D',
-    cardBackBg: '#F0FDF4',
-    description: 'Community zone to connect with community members and peers.',
+    id: 'databricks-ug-booth',
+    name: 'Databricks UG Amravati',
+    category: 'Community Booth',
+    logo: '/logos/databricks-user-group-amravati.png',
+    logoClass: 'w-full h-14 sm:h-16 object-contain px-2',
+    isWideLogo: true,
+    themeColor: '#FF3621',
+    accentBg: '#FEF2F2',
+    accentBorder: '#FF3621',
+    badgeText: '#B91C1C',
+    cardBackBg: '#FFF5F5',
+    description:
+      'Visit the Databricks UG Amravati booth for Spark, Delta Lake, MLflow, Mosaic AI, Open Source Challenge help, and swags.',
+    ctaLabel: 'Visit Databricks UG',
+    ctaHref: 'https://usergroups.databricks.com/amravati-databricks-user-group/',
+    isExternal: true,
   },
   {
     id: 'respawn-point',
@@ -89,15 +99,15 @@ export const DncExperienceZones = () => {
         {/* Section Header */}
         <div className="sechead">
           <p className="eyebrow">
-            <span>Campus Experience Zones</span>
+            <span>Campus Experience Zones &amp; Booths</span>
           </p>
           <h2 className="h-sec" style={{ marginBottom: 0 }}>
-            The 4 Interactive Zones.<br />Flip to Explore.
+            Zones &amp; Community Booths.<br />Flip to Explore.
           </h2>
         </div>
 
         {/* 4 Flip Cards Grid */}
-        <div className="zones-grid" aria-label="Campus Experience Flip Cards">
+        <div className="zones-grid" aria-label="Campus Experience Zones and Booth Flip Cards">
           {experienceZones.map((zone) => {
             const IconComponent = zone.icon;
             const isFlipped = !!flippedCards[zone.id];
@@ -118,22 +128,40 @@ export const DncExperienceZones = () => {
                 aria-label={`${zone.name} - ${zone.category}. Click or hover to flip.`}
               >
                 <div className="zone-flip__inner">
-                  {/* FRONT FACE: Logo & Zone Title Only */}
+                  {/* FRONT FACE: Icon or Logo & Title */}
                   <div className="zone-flip__front">
-                    <div
-                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-black flex items-center justify-center mb-4 transition-transform duration-300"
-                      style={{
-                        background: zone.accentBg,
-                        borderColor: '#000000',
-                        boxShadow: `3px 3px 0px ${zone.themeColor}`,
-                      }}
-                    >
-                      <IconComponent
-                        className="w-10 h-10 sm:w-12 sm:h-12"
-                        style={{ color: zone.themeColor }}
-                        strokeWidth={2.2}
-                      />
-                    </div>
+                    {zone.logo ? (
+                      <div
+                        className={`${
+                          zone.isWideLogo ? 'w-full max-w-[230px] px-3' : 'w-20 h-20 sm:w-24 sm:h-24'
+                        } h-20 sm:h-24 rounded-2xl border-2 border-black bg-white flex items-center justify-center mb-4 transition-transform duration-300`}
+                        style={{
+                          boxShadow: `3px 3px 0px ${zone.themeColor}`,
+                        }}
+                      >
+                        <img
+                          src={zone.logo}
+                          alt={zone.name}
+                          className={zone.logoClass}
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-black flex items-center justify-center mb-4 transition-transform duration-300"
+                        style={{
+                          background: zone.accentBg,
+                          borderColor: '#000000',
+                          boxShadow: `3px 3px 0px ${zone.themeColor}`,
+                        }}
+                      >
+                        <IconComponent
+                          className="w-10 h-10 sm:w-12 sm:h-12"
+                          style={{ color: zone.themeColor }}
+                          strokeWidth={2.2}
+                        />
+                      </div>
+                    )}
 
                     <h3 className="font-sans font-black text-lg sm:text-xl text-[#120838] tracking-tight mb-2">
                       {zone.name}
@@ -169,14 +197,28 @@ export const DncExperienceZones = () => {
                     </p>
 
                     {zone.ctaHref && (
-                      <a
-                        href={zone.ctaHref}
-                        onClick={handleOpenGuidelines}
-                        className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#120838] hover:bg-[#512BD4] text-white font-mono text-[11px] font-bold border border-black shadow-[2px_2px_0px_#D97706] transition-colors"
-                      >
-                        <span>{zone.ctaLabel}</span>
-                        <ArrowRight className="w-3 h-3" />
-                      </a>
+                      zone.isExternal ? (
+                        <a
+                          href={zone.ctaHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#120838] hover:bg-[#512BD4] text-white font-mono text-[11px] font-bold border border-black transition-colors"
+                          style={{ boxShadow: `2px 2px 0px ${zone.themeColor}` }}
+                        >
+                          <span>{zone.ctaLabel}</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      ) : (
+                        <a
+                          href={zone.ctaHref}
+                          onClick={handleOpenGuidelines}
+                          className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#120838] hover:bg-[#512BD4] text-white font-mono text-[11px] font-bold border border-black shadow-[2px_2px_0px_#D97706] transition-colors"
+                        >
+                          <span>{zone.ctaLabel}</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </a>
+                      )
                     )}
 
                     <div className="mt-auto pt-2.5 flex items-center gap-1.5 text-stone-400 font-mono text-[10px]">

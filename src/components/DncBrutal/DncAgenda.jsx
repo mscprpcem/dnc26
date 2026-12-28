@@ -78,13 +78,14 @@ const SCHEDULE_ITEMS = [
   {
     time: '09:00 – 09:15',
     title: 'Welcome Note, Ice-breaker & MSC PRPCEM Overview',
-    desc: 'Welcome note, interactive community ice-breaker, and MSC PRPCEM overview by speaker Rutuja Ghongade.',
+    desc: 'Welcome note, interactive community ice-breaker, and MSC PRPCEM overview.',
     isConfirmed: true,
   },
   {
-    time: '-- : --',
-    isConfirmed: false,
-    barWidth: '72%',
+    time: '09:15 – 09:30',
+    title: 'Giveaways, Swags & Community Briefing',
+    desc: 'Event giveaways, swag distribution overview, challenge announcements, and interactive delegate activities.',
+    isConfirmed: true,
   },
   {
     time: '-- : --',
@@ -92,9 +93,10 @@ const SCHEDULE_ITEMS = [
     barWidth: '58%',
   },
   {
-    time: '-- : --',
-    isConfirmed: false,
-    barWidth: '80%',
+    time: '12:40 – 13:00',
+    title: 'Why IBM UG Amravati Exists',
+    desc: 'The mission, vision, community initiatives, and how IBM User Group Amravati supports students and developers across the region — by Aditi Deshmukh, Karamveer Oberoi & Amit Kumar Yadav.',
+    isConfirmed: true,
   },
   {
     time: '13:00 – 14:00',
@@ -103,9 +105,9 @@ const SCHEDULE_ITEMS = [
     isConfirmed: true,
   },
   {
-    time: '14:00 – 14:20',
-    title: 'Sponsored Talk · Packt Team',
-    desc: 'Special presentation with the Packt team on developer learning pathways, technical publishing, and activating your 1-year complimentary subscription.',
+    time: '14:00 – 14:45',
+    title: 'IBM Bob Demo: Why It Matters for Enterprise-Level Software',
+    desc: 'Live demo exploring IBM Bob and why it is useful for building, maintaining, and scaling enterprise-level software — by Amit Kumar Yadav, Software Developer, MetaMorphoSys Technologies.',
     isConfirmed: true,
   },
   {
@@ -147,7 +149,7 @@ export const DncAgenda = () => {
             </h2>
           </div>
           <p className="lede">
-            Everything happens on <strong>Sunday, 3 January 2027</strong> &mdash; welcome kickoff, deep-dive technical sessions across Generative AI, GitHub Copilot, Azure Cloud, and Modern .NET, sponsored talks, Tech Quiz, and closing ceremony.
+            Everything happens on <strong>Sunday, 3 January 2027</strong> &mdash; welcome kickoff, deep-dive technical sessions across Generative AI, GitHub Copilot, Azure Cloud, and Modern .NET, Tech Quiz, and closing ceremony.
           </p>
         </div>
 
