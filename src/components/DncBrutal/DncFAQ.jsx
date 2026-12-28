@@ -22,7 +22,7 @@ export const DncFAQ = () => {
     },
     {
       q: 'Who can join the Open Source Challenge and is there any extra fee?',
-      a: 'Participation is strictly individual, and anyone who buys a .NET Conf 2026 Amravati ticket (Regular or VIP) is automatically eligible with zero extra fee. Projects must use IBM Bob throughout development, meaningfully integrate at least one Databricks technology, and be hosted on a public MIT-licensed GitHub repository.',
+      a: 'Participation is strictly individual, and anyone who buys a .NET Conf 2026 Amravati ticket (Regular or VIP) is automatically eligible with zero extra fee. Projects must meaningfully integrate at least one Databricks technology and be hosted on a public MIT-licensed GitHub repository.',
     },
     {
       q: 'What delegate passes are available and is there a student rate?',

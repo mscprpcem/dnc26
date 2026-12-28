@@ -4,25 +4,16 @@ import DncWarliSprites from '../DncBrutal/DncWarliSprites.jsx';
 import DncTickets from '../DncBrutal/DncTickets.jsx';
 import DncFooter from '../DncBrutal/DncFooter.jsx';
 import KonfhubCheckoutModal from '../DncBrutal/KonfhubCheckoutModal.jsx';
-import { ArrowLeft, ArrowRight, Check, Download } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Download } from 'lucide-react';
 
 const MANDATORY_REQUIREMENTS = [
   ['Participation & Entry', 'Individual participation only (no teams). Anyone who buys a .NET Conf 2026 Amravati ticket is eligible — ₹0 extra fee.'],
-  ['IBM Bob', 'Must be used actively throughout the development process (planning, code, debugging, tests, or docs).'],
   ['Databricks', 'At least one Databricks technology must be meaningfully integrated into the functional solution.'],
   ['License', 'MIT License mandatory (standard LICENSE file committed at the repository root).'],
   ['Repository', 'Public GitHub repository accessible to organizers and judges prior to evaluation.'],
   ['Documentation', 'Clear README.md with project overview, architecture, and local setup instructions.'],
   ['Demonstration', 'Working end-to-end project demonstration (live presentation or recorded walkthrough).'],
   ['Originality', 'Project must be originally designed and developed solely by the participating individual.'],
-];
-
-const IBM_BOB_ACTIVITIES = [
-  'Requirement analysis and project planning',
-  'Code generation and feature implementation',
-  'Debugging and code refactoring',
-  'Test generation and validation',
-  'Technical documentation and README authoring',
 ];
 
 const DATABRICKS_TECH = [
@@ -47,10 +38,9 @@ const PROJECT_CATEGORIES = [
 ];
 
 const JUDGING_CRITERIA = [
-  ['Problem-solving and innovation', 15],
-  ['Technical implementation', 20],
-  ['IBM Bob utilization', 15],
-  ['Databricks integration', 20],
+  ['Problem-solving and innovation', 20],
+  ['Technical implementation', 25],
+  ['Databricks integration', 25],
   ['Open-source quality', 15],
   ['Documentation and architecture', 5],
   ['Demo and presentation', 10],
@@ -64,7 +54,6 @@ const PRIZE_TIERS = [
 
 const SUBMISSION_EVIDENCE = [
   'Public GitHub repository URL',
-  'IBM Bob development workflow explanation & screenshots/logs',
   'Databricks architecture and integration explanation',
   'Screenshot or video demonstrating Databricks functionality in action',
   'MIT License verification (LICENSE file in repo root)',
@@ -191,8 +180,8 @@ export const OpenSourceChallengePage = ({ onBack }) => {
               An <strong>individual-only</strong>, technology-focused open-source competition with{' '}
               <strong>no restriction on the problem statement</strong>.{' '}
               <strong>Anyone who buys a conference ticket is eligible with no extra fee</strong>{' '}
-              &mdash; build any useful solution with <strong>IBM Bob</strong> and{' '}
-              <strong>Databricks</strong> and release it under the <strong>MIT License</strong>.
+              &mdash; build any useful solution with <strong>Databricks</strong> and release it
+              under the <strong>MIT License</strong>.
             </p>
 
             <div className="oss-hero-chips flex flex-wrap items-center gap-2.5 mt-4 font-mono text-xs">
@@ -203,7 +192,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                 Prize Pool: ₹12,000
               </span>
               <span className="bg-[#EDE9FE] text-[#512BD4] font-bold px-3 py-1.5 rounded border border-black/30">
-                IBM Bob + Databricks + MIT License
+                Databricks + MIT License
               </span>
             </div>
           </div>
@@ -242,10 +231,10 @@ export const OpenSourceChallengePage = ({ onBack }) => {
                 1. Mandatory Eligibility &amp; Requirements
               </h3>
               <p className="text-sm text-stone-700 mb-4">
-                Every participating project must satisfy all eight requirements below. Both
-                mandatory technologies (<strong>IBM Bob</strong> and <strong>Databricks</strong>)
-                are verified on a strict <strong>Pass / Fail</strong> basis &mdash; failing either
-                results in automatic disqualification regardless of score.
+                Every participating project must satisfy all seven requirements below. The mandatory
+                technology (<strong>Databricks</strong>) is verified on a strict{' '}
+                <strong>Pass / Fail</strong> basis &mdash; failing it results in automatic
+                disqualification regardless of score.
               </p>
 
               <div className="overflow-x-auto rounded-xl border border-black/25">
@@ -272,45 +261,25 @@ export const OpenSourceChallengePage = ({ onBack }) => {
               </div>
             </div>
 
-            {/* Section 2: IBM Bob, Databricks & Categories */}
+            {/* Section 2: Databricks & Categories */}
             <div className="oss-card bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#512BD4] space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <h3 className="font-display font-black text-lg text-[#120838] mb-2">
-                    2. IBM Bob Usage
-                  </h3>
-                  <p className="text-xs sm:text-sm text-stone-700 mb-3">
-                    Participants must demonstrate real IBM Bob usage across actual development
-                    activities, backed by a short explanation and screenshots/workflow proof:
-                  </p>
-                  <ul className="space-y-1.5 text-xs sm:text-sm text-stone-700">
-                    {IBM_BOB_ACTIVITIES.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <Check className="w-4 h-4 text-[#512BD4] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="font-display font-black text-lg text-[#120838] mb-2">
-                    3. Databricks Integration
-                  </h3>
-                  <p className="text-xs sm:text-sm text-stone-700 mb-3">
-                    Solutions must meaningfully integrate at least one Databricks technology into
-                    working code (mentioning Databricks in the README alone does not qualify):
-                  </p>
-                  <div className="oss-databricks-grid grid grid-cols-2 gap-2 font-mono text-xs font-bold text-[#14532D]">
-                    {DATABRICKS_TECH.map((tech) => (
-                      <div
-                        key={tech}
-                        className="px-2.5 py-2 rounded bg-[#F0FDF4] border border-[#16A34A]/40"
-                      >
-                        {tech}
-                      </div>
-                    ))}
-                  </div>
+              <div>
+                <h3 className="font-display font-black text-lg text-[#120838] mb-2">
+                  2. Databricks Integration
+                </h3>
+                <p className="text-xs sm:text-sm text-stone-700 mb-3">
+                  Solutions must meaningfully integrate at least one Databricks technology into
+                  working code (mentioning Databricks in the README alone does not qualify):
+                </p>
+                <div className="oss-databricks-grid grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs font-bold text-[#14532D]">
+                  {DATABRICKS_TECH.map((tech) => (
+                    <div
+                      key={tech}
+                      className="px-2.5 py-2 rounded bg-[#F0FDF4] border border-[#16A34A]/40"
+                    >
+                      {tech}
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -318,7 +287,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
 
               <div>
                 <h3 className="font-display font-black text-lg text-[#120838] mb-2">
-                  4. Eligible Project Categories (Open Problem Statement)
+                  3. Eligible Project Categories (Open Problem Statement)
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-700 mb-3">
                   Build any useful solution across these categories with no fixed problem-statement
@@ -338,7 +307,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="oss-card lg:col-span-7 bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#120838]">
                 <h3 className="font-display font-black text-lg text-[#120838] mb-3">
-                  5. Judging Criteria (100 Points + Pass/Fail Gate)
+                  4. Judging Criteria (100 Points + Pass/Fail Gate)
                 </h3>
                 <div className="overflow-x-auto rounded-xl border border-black/20">
                   <table className="oss-judge-table w-full text-left border-collapse text-xs sm:text-sm">
@@ -371,7 +340,7 @@ export const OpenSourceChallengePage = ({ onBack }) => {
               <div className="oss-card lg:col-span-5 bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#D97706] flex flex-col justify-between">
                 <div>
                   <h3 className="font-display font-black text-lg text-[#120838] mb-3">
-                    6. Prize Distribution (₹12,000 Total)
+                    5. Prize Distribution (₹12,000 Total)
                   </h3>
                   <div className="space-y-2.5">
                     {PRIZE_TIERS.map(([tier, amount, breakdown]) => (
@@ -400,10 +369,10 @@ export const OpenSourceChallengePage = ({ onBack }) => {
             {/* Section 4: Evidence-Based Verification */}
             <div className="oss-card bg-white border-2 border-[#120838] rounded-2xl p-5 sm:p-7 shadow-[5px_5px_0px_#512BD4]">
               <h3 className="font-display font-black text-lg text-[#120838] mb-2">
-                7. Required Submission &amp; Evidence Verification
+                6. Required Submission &amp; Evidence Verification
               </h3>
               <p className="text-xs sm:text-sm text-stone-700 mb-4">
-                Every submission must include all six verification documents below:
+                Every submission must include all five verification documents below:
               </p>
 
               <div className="oss-evidence-grid grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5 text-xs sm:text-sm text-[#120838]">

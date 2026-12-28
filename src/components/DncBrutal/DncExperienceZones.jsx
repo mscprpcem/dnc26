@@ -59,7 +59,7 @@ const experienceZones = [
     badgeText: '#B45309',
     cardBackBg: '#FFFDF5',
     description:
-      'Individual Open Source Challenge (IBM Bob + Databricks · MIT). Included with any ticket at no extra fee — ₹12,000 pool.',
+      'Individual Open Source Challenge (Databricks · MIT). Included with any ticket at no extra fee — ₹12,000 pool.',
     ctaLabel: 'Challenge Guidelines',
     ctaHref: '/oss',
   },
@@ -207,7 +207,6 @@ export const DncExperienceZones = () => {
 
               <p className="font-sans text-xs sm:text-sm text-stone-700 leading-relaxed">
                 Individual participation only &mdash; free with any conference ticket. Build with{' '}
-                <strong className="text-[#120838]">IBM Bob</strong> &amp;{' '}
                 <strong className="text-[#120838]">Databricks</strong> under the{' '}
                 <strong className="text-[#120838]">MIT License</strong> for a{' '}
                 <strong className="text-[#120838]">₹12,000 prize pool</strong>.

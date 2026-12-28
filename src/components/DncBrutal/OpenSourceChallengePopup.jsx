@@ -116,8 +116,8 @@ export const OpenSourceChallengePopup = ({ isOpen, onClose }) => {
             <li className="flex items-start gap-2">
               <Check className="w-4 h-4 text-[#512BD4] shrink-0 mt-0.5 stroke-[2.5]" />
               <span>
-                <strong className="text-[#120838]">Mandatory Stack:</strong> IBM Bob workflow +
-                Databricks integration + MIT License on GitHub.
+                <strong className="text-[#120838]">Mandatory Stack:</strong> Databricks
+                integration + MIT License on GitHub.
               </span>
             </li>
             <li className="flex items-start gap-2">
