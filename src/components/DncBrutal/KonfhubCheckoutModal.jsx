@@ -36,7 +36,7 @@ export const KonfhubCheckoutModal = ({
 
   const noticeText = resolvedTicketName
     ? `${resolvedTicketName} · Instant confirmation`
-    : 'Regular & VIP passes available';
+    : 'Regular passes available';
 
   return (
     <div

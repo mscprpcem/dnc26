@@ -125,6 +125,7 @@ export const DEFAULT_KONFHUB_TIERS = [
     price: 500,
     currency: 'INR',
     currencySymbol: '₹',
+    isHidden: true,
     urgencyText: null,
     availableTill: 'Available Till: 30th Dec 2026, 06:00 PM',
     buttonId: 'btn_5ae12750b185',
@@ -229,12 +230,13 @@ export const extractTicketPerks = (descriptionHtml, fallbackPerks = []) => {
  * Uses CORS-enabled GET https://api.konfhub.com/event/url/dnc26/tickets
  */
 export const fetchKonfhubTickets = async () => {
-  const enrichFallback = DEFAULT_KONFHUB_TIERS.map((tier) => ({
+  const catalog = DEFAULT_KONFHUB_TIERS.map((tier) => ({
     ...tier,
     ...(DEFAULT_TIER_BADGE_STYLES[tier.slug] || {}),
     perks: (tier.perks || []).filter((text) => shouldIncludePerk(text)),
     parsedPerks: extractTicketPerks(tier.description, tier.perks),
   }));
+  const fallbackVisible = catalog.filter((tier) => !tier.isHidden);
 
   try {
     const res = await fetch(KONFHUB_TICKETS_API, {
@@ -252,64 +254,68 @@ export const fetchKonfhubTickets = async () => {
     const rawTickets = [
       ...(data.uncategorized || []),
       ...(data.categorized ? data.categorized.flatMap((c) => c.tickets || []) : []),
-    ];
+    ].filter((t) => t && !t.hidden_ticket && !t.is_deleted);
 
     if (!rawTickets.length) {
       return {
         success: true,
-        source: 'fallback',
-        tickets: enrichFallback,
+        source: 'live',
+        tickets: [],
+        rawTickets: [],
         syncedAt: new Date().toISOString(),
       };
     }
 
-    // Merge live data with our structured 3 tiers
-    const mapped = enrichFallback.map((tier) => {
-      const live = rawTickets.find(
-        (t) =>
-          t.ticket_id === tier.id ||
-          (t.ticket_name && t.ticket_name.toLowerCase().includes(tier.slug.replace('-', ' '))) ||
-          (t.ticket_name && t.ticket_name.toLowerCase().includes(tier.tier.toLowerCase()))
-      );
+    // Only include tiers that are currently visible/active in KonfHub's live response
+    const mapped = catalog
+      .map((tier) => {
+        const live = rawTickets.find(
+          (t) =>
+            t.ticket_id === tier.id ||
+            (t.ticket_name && t.ticket_name.toLowerCase().includes(tier.slug.replace('-', ' '))) ||
+            (t.ticket_name && t.ticket_name.toLowerCase().includes(tier.tier.toLowerCase()))
+        );
 
-      if (!live) return tier;
+        if (!live) return null;
 
-      // Dynamic availability & scarcity messaging directly from live KonfHub API
-      const isSold = Boolean(live.sold_out) || (live.remaining_count !== undefined && live.remaining_count !== null && live.remaining_count <= 0);
-      let dynamicUrgency = null;
-      if (isSold) {
-        dynamicUrgency = 'Sold Out';
-      } else if (live.low_availability_message) {
-        dynamicUrgency = live.low_availability_message;
-      } else if (live.remaining_count !== undefined && live.remaining_count !== null && live.remaining_count > 0 && live.remaining_count <= 25) {
-        dynamicUrgency = `Only ${live.remaining_count} tickets left`;
-      }
+        // Dynamic availability & scarcity messaging directly from live KonfHub API
+        const isSold = Boolean(live.sold_out) || (live.remaining_count !== undefined && live.remaining_count !== null && live.remaining_count <= 0);
+        let dynamicUrgency = null;
+        if (isSold) {
+          dynamicUrgency = 'Sold Out';
+        } else if (live.low_availability_message) {
+          dynamicUrgency = live.low_availability_message;
+        } else if (live.remaining_count !== undefined && live.remaining_count !== null && live.remaining_count > 0 && live.remaining_count <= 25) {
+          dynamicUrgency = `Only ${live.remaining_count} tickets left`;
+        }
 
-      const dynamicAvailableTill = isSold
-        ? null
-        : (live.end_timestamp ? formatAvailabilityDate(live.end_timestamp) : tier.availableTill);
+        const dynamicAvailableTill = isSold
+          ? null
+          : (live.end_timestamp ? formatAvailabilityDate(live.end_timestamp) : tier.availableTill);
 
-      const resolvedDescription = live.description || tier.description;
+        const resolvedDescription = live.description || tier.description;
 
-      return {
-        ...tier,
-        id: live.ticket_id || tier.id,
-        name: live.ticket_name || tier.name,
-        badge: isSold ? `${tier.tier} · Sold Out` : tier.badge,
-        price: live.ticket_price !== undefined ? live.ticket_price : tier.price,
-        isSoldOut: isSold,
-        status: isSold ? 'Sold Out' : 'Available',
-        urgencyText: dynamicUrgency,
-        remainingCount: live.remaining_count,
-        minTickets: live.min_tickets || 1,
-        maxTickets: live.max_tickets || 10,
-        venue: live.venue || 'Swami Vivekanand Auditorium, PRPCEM, Amravati',
-        availableTill: dynamicAvailableTill,
-        description: resolvedDescription,
-        parsedPerks: extractTicketPerks(resolvedDescription, tier.perks),
-        liveRaw: live,
-      };
-    });
+        return {
+          ...tier,
+          isHidden: false,
+          id: live.ticket_id || tier.id,
+          name: live.ticket_name || tier.name,
+          badge: isSold ? `${tier.tier} · Sold Out` : tier.badge,
+          price: live.ticket_price !== undefined ? live.ticket_price : tier.price,
+          isSoldOut: isSold,
+          status: isSold ? 'Sold Out' : 'Available',
+          urgencyText: dynamicUrgency,
+          remainingCount: live.remaining_count,
+          minTickets: live.min_tickets || 1,
+          maxTickets: live.max_tickets || 10,
+          venue: live.venue || 'Swami Vivekanand Auditorium, PRPCEM, Amravati',
+          availableTill: dynamicAvailableTill,
+          description: resolvedDescription,
+          parsedPerks: extractTicketPerks(resolvedDescription, tier.perks),
+          liveRaw: live,
+        };
+      })
+      .filter(Boolean);
 
     return {
       success: true,
@@ -323,7 +329,7 @@ export const fetchKonfhubTickets = async () => {
     return {
       success: false,
       source: 'fallback',
-      tickets: enrichFallback,
+      tickets: fallbackVisible,
       syncedAt: new Date().toISOString(),
       error: err.message,
     };

@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { WhatsAppIcon } from '../ui/SocialIcons.jsx';
 import {
-  DEFAULT_KONFHUB_TIERS,
-  extractTicketPerks,
   fetchKonfhubTickets,
   KONFHUB_EVENT_URL,
 } from '../../utils/konfhubApi.js';
@@ -19,21 +17,21 @@ export const DncTickets = ({
   headingNode = null,
   ledeText = "Select your pass below to attend Central India's largest Microsoft developer summit at PRPCEM Amravati.",
 }) => {
-  const [tiers, setTiers] = useState(() =>
-    DEFAULT_KONFHUB_TIERS.map((tier) => ({
-      ...tier,
-      parsedPerks: extractTicketPerks(tier.description, tier.perks),
-    }))
-  );
+  const [tiers, setTiers] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  // Fetch live ticket details from KonfHub API on mount
+  // Fetch live ticket details from KonfHub API on mount so hidden/removed passes never flash
   useEffect(() => {
     let isMounted = true;
-    fetchKonfhubTickets().then((result) => {
-      if (isMounted && result && result.tickets) {
-        setTiers(result.tickets);
-      }
-    });
+    fetchKonfhubTickets()
+      .then((result) => {
+        if (isMounted && result && Array.isArray(result.tickets)) {
+          setTiers(result.tickets);
+        }
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false);
+      });
     return () => {
       isMounted = false;
     };
@@ -86,8 +84,40 @@ export const DncTickets = ({
         )}
 
         {/* Passes Grid */}
+        {isLoading ? (
+          <div className="fares dnc-passes-grid fares--two" id="fares" aria-busy="true">
+            {[0, 1].slice(0, hideSoldOut ? 1 : 2).map((n) => (
+              <div
+                key={n}
+                className="fcard border-2 border-stone-200 bg-white/80 animate-pulse"
+                style={{ minHeight: '360px' }}
+              />
+            ))}
+          </div>
+        ) : visibleTiers.length === 0 ? (
+          <div className="text-center py-10 px-6 rounded-2xl border-2 border-[#120838]/20 bg-white max-w-xl mx-auto mb-8">
+            <p className="font-mono text-sm font-bold text-[#120838] mb-3">
+              Passes are currently unavailable online. Check KonfHub for live ticket status.
+            </p>
+            <a
+              href={KONFHUB_EVENT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--primary btn--md inline-flex items-center gap-2"
+            >
+              <Ticket className="w-4 h-4 shrink-0" />
+              <span>Open KonfHub</span>
+            </a>
+          </div>
+        ) : (
         <div
-          className={`fares dnc-passes-grid ${visibleTiers.length === 2 ? 'fares--two' : ''}`}
+          className={`fares dnc-passes-grid ${
+            visibleTiers.length === 1
+              ? 'fares--one'
+              : visibleTiers.length === 2
+                ? 'fares--two'
+                : ''
+          }`}
           id="fares"
         >
           {visibleTiers.map((f) => {
@@ -270,6 +300,7 @@ export const DncTickets = ({
             );
           })}
         </div>
+        )}
 
         {/* Offer Bar */}
         <div className="offerbar">

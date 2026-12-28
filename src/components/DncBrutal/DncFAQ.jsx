@@ -26,7 +26,7 @@ export const DncFAQ = () => {
     },
     {
       q: 'What delegate passes are available and is there a student rate?',
-      a: 'Our Early Bird Pass (₹200) is sold out. Regular Tickets (₹250) and VIP Passes (₹500) are currently open for students, faculty, and working professionals—including full-day access, welcome kit, meals, and digital credentials.',
+      a: 'Our Early Bird Pass (₹200) is sold out. Regular Tickets (₹250) are currently open for students, faculty, and working professionals—including full-day access, welcome kit, meals, and digital credentials.',
     },
     {
       q: 'Can our college group or dev team book passes together?',
