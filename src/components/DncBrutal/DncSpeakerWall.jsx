@@ -44,6 +44,7 @@ export const DncSpeakerWall = () => {
       company: 'Gyanvix',
       companyColor: '#059669',
       image: '/speakers/karamveer-oberoi.jpg',
+      imagePosition: '50% 22%',
       bio: [
         'Karamveer Oberoi is a Product Engineer at Gyanvix, where he focuses on building modern software products and engineering reliable web and developer-facing experiences.',
         'Deeply active in Amravati’s developer ecosystem, he serves as an Organizer with IBM User Group Amravati and previously contributed as Web Development Co-Lead at Microsoft Student Club PRPCEM (2024–25), supporting student builders and campus engineering initiatives.',
@@ -140,17 +141,18 @@ export const DncSpeakerWall = () => {
 
               {/* Showcase Container: Photo for Confirmed, Mascot for TBA */}
               {speaker.isConfirmed ? (
-                <div className="relative w-full h-48 sm:h-52 rounded-xl border-2 border-black mb-3.5 overflow-hidden group-hover:border-[#512BD4] transition-colors bg-stone-100">
+                <div className="relative w-full aspect-[5/4] sm:aspect-auto sm:h-52 rounded-xl border-2 border-black mb-3.5 overflow-hidden group-hover:border-[#512BD4] transition-colors bg-stone-100">
                   <img
                     src={speaker.image}
                     alt={speaker.name}
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300 pointer-events-none"
+                    style={speaker.imagePosition ? { objectPosition: speaker.imagePosition } : undefined}
                     loading="lazy"
                   />
                 </div>
               ) : (
                 <div
-                  className="relative w-full h-48 sm:h-52 rounded-xl border-2 border-black flex items-center justify-center p-2 mb-3.5 overflow-hidden group-hover:border-[#512BD4] transition-colors"
+                  className="relative w-full aspect-[5/4] sm:aspect-auto sm:h-52 rounded-xl border-2 border-black flex items-center justify-center p-2 mb-3.5 overflow-hidden group-hover:border-[#512BD4] transition-colors"
                   style={{ background: speaker.gradient }}
                 >
                   <img
@@ -224,6 +226,7 @@ export const DncSpeakerWall = () => {
                   src={selectedSpeaker.image}
                   alt={selectedSpeaker.name}
                   className="w-full h-full object-cover object-top"
+                  style={selectedSpeaker.imagePosition ? { objectPosition: selectedSpeaker.imagePosition } : undefined}
                 />
               </div>
 
