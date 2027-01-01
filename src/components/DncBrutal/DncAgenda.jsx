@@ -107,7 +107,7 @@ const SCHEDULE_ITEMS = [
   {
     time: '14:00 – 14:45',
     title: 'IBM Bob Demo: Why It Matters for Enterprise-Level Software',
-    desc: 'Live demo exploring IBM Bob and why it is useful for building, maintaining, and scaling enterprise-level software — by Amit Kumar Yadav, Software Developer, MetaMorphoSys Technologies.',
+    desc: 'Live demo exploring IBM Bob and why it is useful for building, maintaining, and scaling enterprise-level software — by Amit Kumar Yadav, SDE 1, MetaMorphoSys Technologies.',
     isConfirmed: true,
   },
   {

@@ -24,20 +24,33 @@ export const DncSpeakerWall = () => {
       id: 2,
       no: '02',
       isConfirmed: true,
-      name: 'Amit Kumar Yadav',
-      role: 'Software Developer',
-      company: 'MetaMorphoSys Technologies',
-      companyColor: '#E11D48',
-      image: '/speakers/amit-kumar-yadav.jpg',
+      name: 'Ajay Makode',
+      role: 'Senior Software Engineer',
+      company: 'Microsoft',
+      companyColor: '#0078D4',
+      image: '/speakers/ajay-makode.jpg',
       bio: [
-        'Amit Kumar Yadav is a Software Developer at MetaMorphoSys Technologies and the Founder & Former President of Microsoft Student Club PRPCEM (MSC PRPCEM), Vidarbha’s first Microsoft Student Club. A Gold Microsoft Learn Student Ambassador, he built the club from the ground up to bridge academic learning and industry-ready engineering across Microsoft technologies, cloud computing, and AI.',
-        'Alongside his software engineering work, Amit leads regional developer community initiatives as an Organizer of IBM User Group Amravati—hosting technical meetups, hands-on workshops, and community conferences including IBM Tech Connect and Dev Conf Amravati 2027 focused on AI, IBM Cloud, and modern engineering workflows.',
-        'He holds multiple industry certifications across Azure and data—including Microsoft Azure AI Fundamentals, Azure Data Fundamentals, Azure Fundamentals, Azure Data Scientist Associate, Power BI Data Analyst Associate, GitHub Foundations, and Zero Trust Cyber Associate (ZTCA)—and actively mentors student developers across Amravati and Vidarbha.',
+        'Ajay Makode is a Senior Software Engineer at Microsoft.',
       ],
     },
     {
       id: 3,
       no: '03',
+      isConfirmed: true,
+      name: 'Amit Kumar Yadav',
+      role: 'SDE 1',
+      company: 'MetaMorphoSys Technologies',
+      companyColor: '#E11D48',
+      image: '/speakers/amit-kumar-yadav.jpg',
+      bio: [
+        'Amit Kumar Yadav is an SDE 1 at MetaMorphoSys Technologies and the Founder & Former President of Microsoft Student Club PRPCEM (MSC PRPCEM), Vidarbha’s first Microsoft Student Club. A Gold Microsoft Learn Student Ambassador, he built the club from the ground up to bridge academic learning and industry-ready engineering across Microsoft technologies, cloud computing, and AI.',
+        'Alongside his software engineering work, Amit leads regional developer community initiatives as an Organizer of IBM User Group Amravati—hosting technical meetups, hands-on workshops, and community conferences including IBM Tech Connect and Dev Conf Amravati 2027 focused on AI, IBM Cloud, and modern engineering workflows.',
+        'He holds multiple industry certifications across Azure and data—including Microsoft Azure AI Fundamentals, Azure Data Fundamentals, Azure Fundamentals, Azure Data Scientist Associate, Power BI Data Analyst Associate, GitHub Foundations, and Zero Trust Cyber Associate (ZTCA)—and actively mentors student developers across Amravati and Vidarbha.',
+      ],
+    },
+    {
+      id: 4,
+      no: '04',
       isConfirmed: true,
       name: 'Karamveer Oberoi',
       role: 'Product Engineer',
@@ -52,8 +65,8 @@ export const DncSpeakerWall = () => {
       ],
     },
     {
-      id: 4,
-      no: '04',
+      id: 5,
+      no: '05',
       isConfirmed: true,
       name: 'Aditi Deshmukh',
       role: 'Lead',
@@ -66,10 +79,6 @@ export const DncSpeakerWall = () => {
         'Committed to making emerging technologies accessible to students and developers across Vidarbha, she brings speakers, community volunteers, and learners together to foster collaborative learning and practical technical growth.',
       ],
     },
-    { id: 5, no: '05', isConfirmed: false, color: '#0284C7', gradient: 'linear-gradient(180deg, #CFFAFE 0%, #A5F3FC 100%)' },
-    { id: 6, no: '06', isConfirmed: false, color: '#16A34A', gradient: 'linear-gradient(180deg, #DCFCE7 0%, #BBF7D0 100%)' },
-    { id: 7, no: '07', isConfirmed: false, color: '#7C3AED', gradient: 'linear-gradient(180deg, #F3E8FF 0%, #E9D5FF 100%)' },
-    { id: 8, no: '08', isConfirmed: false, color: '#D600AA', gradient: 'linear-gradient(180deg, #FDF4FF 0%, #F0ABFC 100%)' },
   ];
 
   // Lock body scroll and listen for Escape key when modal is open
@@ -109,8 +118,8 @@ export const DncSpeakerWall = () => {
           </h2>
         </div>
 
-        {/* 8-Card Speaker Wall Grid — 4 in a row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        {/* 5-Card Speaker Wall Grid — 3 on top, 2 centered below */}
+        <div className="flex flex-wrap justify-center gap-5 sm:gap-6 max-w-5xl mx-auto items-stretch">
           {speakerCards.map((speaker) => (
             <div
               key={speaker.id}
@@ -123,7 +132,7 @@ export const DncSpeakerWall = () => {
                   setSelectedSpeaker(speaker);
                 }
               } : undefined}
-              className={`group relative bg-white border-[2.5px] border-black rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#120838] hover:shadow-[6px_6px_0px_#512BD4] hover:-translate-y-1 transition-all flex flex-col justify-between overflow-hidden text-center select-none ${
+              className={`group relative w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] bg-white border-[2.5px] border-black rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#120838] hover:shadow-[6px_6px_0px_#512BD4] hover:-translate-y-1 transition-all flex flex-col overflow-hidden text-center select-none ${
                 speaker.isConfirmed ? 'cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#512BD4]' : ''
               }`}
             >
@@ -141,18 +150,23 @@ export const DncSpeakerWall = () => {
 
               {/* Showcase Container: Photo for Confirmed, Mascot for TBA */}
               {speaker.isConfirmed ? (
-                <div className="relative w-full aspect-[5/4] sm:aspect-auto sm:h-52 rounded-xl border-2 border-black mb-3.5 overflow-hidden group-hover:border-[#512BD4] transition-colors bg-stone-100">
+                <div className="relative w-full aspect-square rounded-xl border-2 border-black mb-3.5 overflow-hidden group-hover:border-[#512BD4] transition-colors bg-white shrink-0">
                   <img
                     src={speaker.image}
                     alt={speaker.name}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300 pointer-events-none"
-                    style={speaker.imagePosition ? { objectPosition: speaker.imagePosition } : undefined}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: speaker.imagePosition || 'center top',
+                    }}
+                    className="block group-hover:scale-105 transition-transform duration-300 pointer-events-none"
                     loading="lazy"
                   />
                 </div>
               ) : (
                 <div
-                  className="relative w-full aspect-[5/4] sm:aspect-auto sm:h-52 rounded-xl border-2 border-black flex items-center justify-center p-2 mb-3.5 overflow-hidden group-hover:border-[#512BD4] transition-colors"
+                  className="relative w-full aspect-square rounded-xl border-2 border-black flex items-center justify-center p-2 mb-3.5 overflow-hidden group-hover:border-[#512BD4] transition-colors shrink-0"
                   style={{ background: speaker.gradient }}
                 >
                   <img
@@ -165,7 +179,7 @@ export const DncSpeakerWall = () => {
               )}
 
               {/* Clean Speaker Metadata */}
-              <div className="pt-1 pb-1">
+              <div className="pt-1 pb-1 flex-1 flex flex-col justify-center">
                 {speaker.isConfirmed ? (
                   <>
                     <h3 className="font-sans font-black text-lg text-[#120838] leading-snug">
@@ -221,12 +235,17 @@ export const DncSpeakerWall = () => {
 
             {/* Header Section */}
             <div className="flex flex-row items-center sm:items-start gap-3 sm:gap-5 mb-3 sm:mb-4 shrink-0 pr-8">
-              <div className="relative w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-xl sm:rounded-2xl border-2 sm:border-[2.5px] border-black overflow-hidden shadow-[3px_3px_0px_#000] sm:shadow-[4px_4px_0px_#000] flex-shrink-0 bg-stone-100">
+              <div className="relative w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-xl sm:rounded-2xl border-2 sm:border-[2.5px] border-black overflow-hidden shadow-[3px_3px_0px_#000] sm:shadow-[4px_4px_0px_#000] flex-shrink-0 bg-white">
                 <img
                   src={selectedSpeaker.image}
                   alt={selectedSpeaker.name}
-                  className="w-full h-full object-cover object-top"
-                  style={selectedSpeaker.imagePosition ? { objectPosition: selectedSpeaker.imagePosition } : undefined}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: selectedSpeaker.imagePosition || 'center top',
+                  }}
+                  className="block"
                 />
               </div>
 
